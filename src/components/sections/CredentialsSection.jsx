@@ -38,14 +38,7 @@ export default function CredentialsSection() {
             <div key={c.title}>
               <p className="font-display text-lg font-bold tracking-tight text-fg">{c.title}</p>
               <p className="mt-1 text-muted">{c.issuer}</p>
-              <ul className="mt-4 space-y-2 text-sm text-muted">
-                {c.points.map((pt) => (
-                  <li key={pt} className="relative pl-5 leading-relaxed">
-                    <span className="absolute left-0 top-[0.7em] h-px w-2.5 bg-subtle" aria-hidden="true" />
-                    {pt}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-3 text-sm text-muted">{c.summary}</p>
             </div>
           ))}
         </Column>

@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Container, Reveal } from "../ui/Section";
+import { Scramble } from "../ui/Motion";
+import { ArrowDown, ArrowUpRight } from "../ui/Icons";
 import { profile } from "../../data/profile";
 
 const links = [
@@ -27,19 +29,15 @@ export default function ContactSection() {
       <Container className="grid grid-cols-1 gap-x-8 gap-y-8 py-20 md:grid-cols-12 md:py-28">
         <div className="md:col-span-3">
           <h2 id="contact-heading" className="font-sans text-sm font-semibold uppercase tracking-[0.08em]">
-            Contact
+            <Scramble text="Contact" on="view" />
           </h2>
         </div>
 
         <Reveal className="md:col-span-9">
-          <p className="max-w-3xl text-balance font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+          <p className="max-w-3xl text-balance font-display text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] md:text-7xl">
             Let’s build something useful.
           </p>
-          <p className="mt-6 max-w-prose text-lg leading-relaxed text-bg/75">
-            Open to conversations about business analysis, business intelligence, and solutions roles, or
-            just a good project idea.
-          </p>
-
+          <p className="mt-5 text-bg/75">Open to BA, BI, and solutions roles.</p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <a
               href={`mailto:${profile.email}`}
@@ -75,7 +73,7 @@ export default function ContactSection() {
                     aria-hidden="true"
                     className="text-bg/60 transition-[color,transform] duration-150 group-hover:text-bg motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
                   >
-                    {l.download ? "↓" : "↗"}
+                    {l.download ? <ArrowDown className="h-5 w-5" /> : <ArrowUpRight className="h-5 w-5" />}
                   </span>
                   {!l.download && <span className="sr-only">(opens in a new tab)</span>}
                 </a>

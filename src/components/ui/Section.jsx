@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { cn } from "../../lib/utils";
+import { Scramble } from "./Motion";
 
 /**
  * Fades content in (opacity + 10px rise) the first time it enters the viewport.
@@ -59,7 +60,7 @@ export function Section({ id, label, lead, className, children }) {
             id={headingId}
             className="font-sans text-sm font-semibold uppercase tracking-[0.08em] text-fg md:sticky md:top-24"
           >
-            {label}
+            <Scramble text={label} on="view" />
           </h2>
         </div>
         <div className="min-w-0 md:col-span-9">

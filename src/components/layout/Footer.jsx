@@ -1,5 +1,6 @@
 import { Container } from "../ui/Section";
 import { profile } from "../../data/profile";
+import { ArrowUp } from "../ui/Icons";
 
 export default function Footer() {
   return (
@@ -8,8 +9,8 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {profile.name}
         </p>
-        <a href="#home" className="transition-colors duration-150 hover:text-fg">
-          Back to top <span aria-hidden="true">↑</span>
+        <a href="#home" className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-fg">
+          Back to top <ArrowUp className="h-3.5 w-3.5" />
         </a>
       </Container>
     </footer>

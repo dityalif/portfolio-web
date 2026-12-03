@@ -40,7 +40,24 @@ Hero → proof strip → About → Work → Experience → Skills → Credential
 (inverted block) → Footer.
 
 ## Motion
-- One reveal: opacity + 10px rise, 400ms ease-out, once per element, via CSS
-  and IntersectionObserver (no animation library).
-- Hover: color/underline changes 150–200ms. No scale on images.
-- `prefers-reduced-motion`: content renders in its final state.
+Five signature motions, all dependency-free (`src/components/ui/Motion.jsx` +
+`src/index.css`). Each renders its final text for screen readers and as the
+layout box, and stays still under `prefers-reduced-motion`.
+
+1. **SplitReveal**: hero name, characters rise from a per-word mask on load
+   (32ms stagger, 900ms, `cubic-bezier(.2,.75,.15,1)`).
+2. **CountUp**: accent-band numbers count from 0 on first view (1.4s ease-out-expo).
+   Values under 10 (e.g. "1st") are shown as-is.
+3. **Scramble**: nav links on hover/focus, section labels on first view.
+4. **Row sweep**: linked Work rows fill with `fg` from the left on hover
+   (500ms) and invert their text. Rows without a link do not react to hover.
+5. **Scroll timelines** (`@supports (animation-timeline: view())`): reading
+   progress bar under the navbar, Work row underlines that draw in, and the
+   Experience line that follows the middle of the viewport.
+
+Everything else: fade-up reveal (opacity + 10px, 400ms) and 150–200ms color
+changes. No scale on images, no cursor effects, no marquee.
+
+## Content
+One line per item, verb first, a number when there is one. Narrative
+paragraphs and section leads are not used.

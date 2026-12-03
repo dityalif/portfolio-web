@@ -1,20 +1,28 @@
 import { Section, Reveal, MetaList, StatusPill } from "../ui/Section";
 import { experiences } from "../../data/profile";
+import { cn } from "../../lib/utils";
 
 export default function ExperienceSection() {
   return (
-    <Section
-      id="experience"
-      label="Experience"
-      lead="Industry, research, teaching, and leadership: each role sharpened how I connect people, process, and technology."
-    >
-      <ol className="border-t border-line">
+    <Section id="experience" label="Experience">
+      {/* The dark line grows with scroll (named view timeline, see .timeline-progress). */}
+      <ol className="timeline relative">
+        <span aria-hidden="true" className="absolute bottom-0 left-0 top-0 w-px bg-line" />
+        <span aria-hidden="true" className="timeline-progress absolute bottom-0 left-0 top-0 w-px origin-top bg-fg" />
+
         {experiences.map((exp) => (
           <Reveal
             as="li"
             key={`${exp.org}-${exp.role}`}
-            className="grid grid-cols-1 gap-x-8 gap-y-3 border-b border-line py-8 md:grid-cols-9"
+            className="relative grid grid-cols-1 gap-x-8 gap-y-2 pb-10 pl-8 last:pb-0 md:grid-cols-9"
           >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "absolute -left-[4px] top-1.5 h-[9px] w-[9px] border",
+                exp.current ? "border-accent bg-accent" : "border-fg bg-bg"
+              )}
+            />
             <p className="text-sm tabular-nums text-subtle md:col-span-2 md:pt-1">{exp.period}</p>
 
             <div className="md:col-span-7">
@@ -22,18 +30,9 @@ export default function ExperienceSection() {
                 <h3 className="text-xl font-bold tracking-tight text-fg">{exp.role}</h3>
                 {exp.current && <StatusPill>Current</StatusPill>}
               </div>
-              <p className="mt-1 font-medium text-muted">{exp.org}</p>
-
-              <ul className="mt-4 max-w-prose space-y-2 text-muted">
-                {exp.points.map((pt) => (
-                  <li key={pt} className="relative pl-5 leading-relaxed">
-                    <span className="absolute left-0 top-[0.7em] h-px w-2.5 bg-subtle" aria-hidden="true" />
-                    {pt}
-                  </li>
-                ))}
-              </ul>
-
-              <MetaList items={exp.tags} label="Skills used" className="mt-4" />
+              <p className="mt-0.5 font-medium text-muted">{exp.org}</p>
+              <p className="mt-3 max-w-prose leading-relaxed text-fg">{exp.point}</p>
+              <MetaList items={exp.tags} label="Skills used" className="mt-3" />
             </div>
           </Reveal>
         ))}

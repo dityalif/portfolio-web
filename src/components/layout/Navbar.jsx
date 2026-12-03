@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { cn } from "../../lib/utils";
 import { navLinks } from "../../data/profile";
+import { Scramble } from "../ui/Motion";
+import { ArrowRight } from "../ui/Icons";
 
 function useActiveSection(ids) {
   const [active, setActive] = useState("");
@@ -72,6 +74,8 @@ export default function Navbar() {
         isScrolled || isMenuOpen ? "border-line bg-bg/90 backdrop-blur-md" : "border-transparent bg-bg"
       )}
     >
+      {/* Reading progress, driven by page scroll (CSS scroll timeline) */}
+      <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent" />
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
         <a
           href="#home"
@@ -96,7 +100,7 @@ export default function Navbar() {
                       isActive ? "text-fg" : "text-muted hover:text-fg"
                     )}
                   >
-                    {link.name}
+                    <Scramble text={link.name} />
                     <span
                       aria-hidden="true"
                       className={cn(
@@ -150,9 +154,7 @@ export default function Navbar() {
                   className="flex items-center justify-between py-4 font-display text-2xl font-semibold tracking-tight text-fg"
                 >
                   {link.name}
-                  <span className="text-subtle" aria-hidden="true">
-                    →
-                  </span>
+                  <ArrowRight className="h-5 w-5 text-subtle" />
                 </a>
               </li>
             ))}
