@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "../../lib/utils";
 import { navLinks } from "../../data/profile";
@@ -29,6 +29,8 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const active = useActiveSection(sectionIds);
+  const toggleRef = useRef(null);
+  const firstLinkRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -38,11 +40,30 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    const main = document.getElementById("main");
     document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
-    const onKey = (e) => e.key === "Escape" && setIsMobileMenuOpen(false);
+    // Keep keyboard and screen-reader focus inside the open menu.
+    if (main) main.inert = isMobileMenuOpen;
+
+    if (!isMobileMenuOpen) return;
+    firstLinkRef.current?.focus();
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setIsMobileMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [isMobileMenuOpen]);
+
+  // Close the menu if the viewport grows past the mobile breakpoint.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = (e) => e.matches && setIsMobileMenuOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   return (
     <>
@@ -53,7 +74,7 @@ export default function Navbar() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           aria-label="Main"
           className={cn(
-            "flex items-center gap-1 pl-4 pr-2 py-2 rounded-full border transition-all duration-300",
+            "flex items-center gap-1 pl-4 pr-2 py-2 rounded-full border transition-[background-color,border-color,box-shadow] duration-300",
             isScrolled || isMobileMenuOpen
               ? "bg-ink/70 backdrop-blur-lg border-emerald-800/30 shadow-2xl shadow-black/40"
               : "bg-ink/30 backdrop-blur-sm border-emerald-900/20"
@@ -62,13 +83,13 @@ export default function Navbar() {
           <a
             href="#home"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="font-serif italic text-xl text-emerald-400 pr-2 md:pr-3 leading-none"
+            className="font-serif italic text-xl text-emerald-400 hover:text-emerald-300 transition-colors px-1 py-2 mr-1 md:mr-2 leading-none"
             aria-label="Back to top"
           >
             ra.
           </a>
 
-          <div className="h-4 w-px bg-emerald-900/50 mx-1 hidden md:block" />
+          <div className="h-4 w-px bg-emerald-900/50 mx-1 hidden md:block" aria-hidden="true" />
 
           <div className="hidden md:flex items-center">
             {navLinks.map((link) => {
@@ -77,7 +98,7 @@ export default function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  aria-current={isActive ? "true" : undefined}
+                  aria-current={isActive ? "location" : undefined}
                   className={cn(
                     "relative px-4 py-2 text-sm font-medium transition-colors",
                     isActive ? "text-stone-100" : "text-stone-400 hover:text-stone-100"
@@ -96,24 +117,26 @@ export default function Navbar() {
             })}
           </div>
 
-          <div className="h-4 w-px bg-emerald-900/50 mx-1 hidden md:block" />
+          <div className="h-4 w-px bg-emerald-900/50 mx-1 hidden md:block" aria-hidden="true" />
 
           <a
             href="#contact"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="px-4 md:px-5 py-2 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 text-sm font-semibold transition-all border border-emerald-500/20"
+            className="px-4 md:px-5 py-2 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 hover:text-emerald-300 text-sm font-semibold transition-colors border border-emerald-500/20"
           >
             Contact
           </a>
 
           <button
             type="button"
+            ref={toggleRef}
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
-            className="md:hidden flex items-center justify-center w-10 h-10 text-stone-200"
+            aria-controls="mobile-menu"
+            className="md:hidden flex items-center justify-center w-11 h-11 rounded-full text-stone-200 hover:bg-emerald-500/10 transition-colors"
             onClick={() => setIsMobileMenuOpen((v) => !v)}
           >
-            <div className="w-5 h-4 flex flex-col justify-between">
+            <div className="w-5 h-4 flex flex-col justify-between" aria-hidden="true">
               <motion.span
                 animate={isMobileMenuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
                 className="w-full h-0.5 bg-current block origin-center"
@@ -134,6 +157,7 @@ export default function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -143,12 +167,13 @@ export default function Navbar() {
               {navLinks.map((link, index) => (
                 <motion.a
                   key={link.name}
+                  ref={index === 0 ? firstLinkRef : undefined}
                   href={link.href}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.05 * index }}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-4xl font-serif italic text-stone-300 hover:text-emerald-400"
+                  className="px-4 py-1 text-4xl font-serif italic text-stone-300 hover:text-emerald-400 transition-colors"
                 >
                   {link.name}
                 </motion.a>

@@ -14,11 +14,11 @@ export default function EducationSection() {
           <p className="mt-1 text-stone-400">{education.degree}</p>
           <dl className="mt-8 grid grid-cols-2 gap-4 pt-6 border-t border-emerald-900/40">
             <div>
-              <dt className="text-xs font-mono uppercase tracking-wider text-stone-500">GPA</dt>
+              <dt className="text-xs font-mono uppercase tracking-wider text-stone-400">GPA</dt>
               <dd className="mt-1 font-serif text-4xl text-emerald-400">{education.gpa}</dd>
             </div>
             <div>
-              <dt className="text-xs font-mono uppercase tracking-wider text-stone-500">Focus</dt>
+              <dt className="text-xs font-mono uppercase tracking-wider text-stone-400">Focus</dt>
               <dd className="mt-2 text-lg text-stone-200">{education.focus}</dd>
             </div>
           </dl>

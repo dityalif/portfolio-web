@@ -7,7 +7,7 @@ export default function ExperienceSection() {
       <SectionHeading
         index="02"
         eyebrow="Experience"
-        title="Where I've"
+        title="Where I’ve"
         accent="been working."
         description="Industry, research, teaching, and leadership: each role sharpened how I connect people, process, and technology."
       />
@@ -30,11 +30,11 @@ export default function ExperienceSection() {
                 <p className="font-mono text-xs tracking-wider uppercase text-emerald-400/80 md:pt-1.5">{exp.period}</p>
                 <p className="font-serif italic text-xl text-stone-400 mt-1">{exp.org}</p>
               </div>
-              <div className="md:col-span-9 rounded-2xl border border-emerald-500/10 bg-ink/60 hover:border-emerald-500/25 transition-colors p-6">
+              <div className="md:col-span-9 rounded-2xl border border-emerald-500/10 bg-ink/60 p-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="text-xl font-semibold text-stone-100">{exp.role}</h3>
                   {exp.current && (
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-2 py-0.5">
+                    <span className="text-xs font-mono uppercase tracking-widest text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-2 py-0.5">
                       Current
                     </span>
                   )}

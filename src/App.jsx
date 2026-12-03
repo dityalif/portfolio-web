@@ -12,14 +12,14 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <a
-        href="#about"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-stone-100 focus:text-ink"
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-stone-100 focus:text-ink focus:font-medium"
       >
         Skip to content
       </a>
       <div className="bg-ink min-h-screen text-stone-200">
         <Navbar />
-        <main>
+        <main id="main" tabIndex={-1} className="focus:outline-none focus-visible:ring-0">
           <HeroSection />
           <AboutSection />
           <ExperienceSection />

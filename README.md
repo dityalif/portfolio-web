@@ -25,7 +25,7 @@ src/
   data/profile.js            content
   components/layout/         Navbar, Hero
   components/sections/       About, Experience, Projects, Education, Skills, Contact
-  components/ui/             Section helpers, 3D card
+  components/ui/             Section helpers
 ```
 
 ## Deploy

@@ -1,4 +1,3 @@
-import { CardBody, CardContainer, CardItem } from "../ui/3d-card";
 import { Section, SectionHeading, Reveal, Tag } from "../ui/Section";
 import { projects } from "../../data/profile";
 
@@ -17,7 +16,7 @@ const glyphs = {
 
 function ProjectVisual({ glyph, index }) {
   return (
-    <div className="relative w-full h-44 sm:h-52 rounded-xl overflow-hidden border border-emerald-500/10 bg-gradient-to-br from-emerald-900/50 via-ink-raised/60 to-ink">
+    <div aria-hidden="true" className="relative w-full h-44 sm:h-52 rounded-xl overflow-hidden border border-emerald-500/10 bg-gradient-to-br from-emerald-900/50 via-ink-raised/60 to-ink">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0a3d30_1px,transparent_1px),linear-gradient(to_bottom,#0a3d30_1px,transparent_1px)] bg-[size:2rem_2rem] opacity-40 [mask-image:radial-gradient(ellipse_70%_70%_at_70%_40%,#000_40%,transparent_100%)]" />
       <div className="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-emerald-400/10 blur-2xl" />
       <span className="absolute left-5 bottom-3 font-serif italic text-7xl text-emerald-300/15 leading-none select-none">
@@ -30,7 +29,7 @@ function ProjectVisual({ glyph, index }) {
         strokeWidth="1.2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="absolute right-8 top-1/2 -translate-y-1/2 w-24 h-24 sm:w-28 sm:h-28 text-emerald-400/70 group-hover/card:text-emerald-300 transition-colors"
+        className="absolute right-8 top-1/2 -translate-y-1/2 w-24 h-24 sm:w-28 sm:h-28 text-emerald-400/70"
         aria-hidden="true"
       >
         {glyphs[glyph]}
@@ -42,7 +41,7 @@ function ProjectVisual({ glyph, index }) {
 export default function ProjectsSection() {
   return (
     <Section id="projects" className="bg-ink overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#052e24_1px,transparent_1px),linear-gradient(to_bottom,#052e24_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20 pointer-events-none" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_right,#052e24_1px,transparent_1px),linear-gradient(to_bottom,#052e24_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20 pointer-events-none" />
 
       <SectionHeading
         index="03"
@@ -54,47 +53,41 @@ export default function ProjectsSection() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {projects.map((project, i) => (
-          <Reveal key={project.title} delay={(i % 2) * 0.1} className="h-full">
-            <CardContainer className="w-full h-full" containerClassName="py-0 h-full">
-              <CardBody className="relative group/card w-full h-full rounded-2xl p-6 sm:p-8 flex flex-col">
-                <div className="absolute inset-0 bg-ink-raised/40 border border-emerald-500/15 group-hover/card:border-emerald-500/30 transition-colors rounded-2xl pointer-events-none -z-10" />
+          <Reveal
+            key={project.title}
+            as="article"
+            delay={(i % 2) * 0.1}
+            className="relative h-full rounded-2xl border border-emerald-500/15 bg-ink-raised/40 p-6 sm:p-8 flex flex-col"
+          >
+            <ProjectVisual glyph={project.glyph} index={i} />
 
-                <CardItem translateZ="60" className="w-full">
-                  <ProjectVisual glyph={project.glyph} index={i} />
-                </CardItem>
+            <p className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-emerald-400/80">
+              {project.subtitle}
+            </p>
+            <h3 className="mt-2 text-2xl font-semibold text-stone-100 text-balance">{project.title}</h3>
+            <p className="mt-3 text-stone-400 leading-relaxed">{project.description}</p>
 
-                <CardItem translateZ="40" className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-400/80">
-                  {project.subtitle}
-                </CardItem>
-                <CardItem as="h3" translateZ="50" className="mt-2 text-2xl font-semibold text-stone-100">
-                  {project.title}
-                </CardItem>
-                <CardItem as="p" translateZ="30" className="mt-3 text-stone-400 leading-relaxed">
-                  {project.description}
-                </CardItem>
-
-                <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-4">
-                  <CardItem translateZ="20" className="flex gap-2 flex-wrap">
-                    {project.tags.map((tag) => (
-                      <Tag key={tag}>{tag}</Tag>
-                    ))}
-                  </CardItem>
-                  {project.link && (
-                    <CardItem
-                      translateZ="30"
-                      as="a"
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-stone-200 text-ink text-xs font-bold hover:bg-white transition-colors shadow-lg"
-                    >
-                      View code
-                      <span aria-hidden="true">↗</span>
-                    </CardItem>
-                  )}
-                </div>
-              </CardBody>
-            </CardContainer>
+            <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-4">
+              <ul className="flex gap-2 flex-wrap" aria-label="Tags">
+                {project.tags.map((tag) => (
+                  <li key={tag}>
+                    <Tag>{tag}</Tag>
+                  </li>
+                ))}
+              </ul>
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-stone-200 text-ink text-sm font-semibold hover:bg-white transition-colors shadow-lg"
+                >
+                  View code
+                  <span aria-hidden="true">↗</span>
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              )}
+            </div>
           </Reveal>
         ))}
       </div>

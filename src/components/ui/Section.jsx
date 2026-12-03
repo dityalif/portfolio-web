@@ -21,10 +21,10 @@ export function SectionHeading({ index, eyebrow, title, accent, description, cla
     <Reveal className={cn("mb-12 md:mb-16 max-w-3xl", className)}>
       <div className="flex items-center gap-3 mb-5 font-mono text-xs tracking-[0.2em] uppercase text-emerald-400/80">
         <span>{index}</span>
-        <span className="h-px w-8 bg-emerald-500/40" />
+        <span className="h-px w-8 bg-emerald-500/40" aria-hidden="true" />
         <span>{eyebrow}</span>
       </div>
-      <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-stone-100 leading-[1.1]">
+      <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-stone-100 leading-[1.1] text-balance">
         {title}{" "}
         {accent && <span className="font-serif italic font-normal text-stone-400">{accent}</span>}
       </h2>
@@ -50,7 +50,7 @@ export function Tag({ children, className }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-900/30 border border-emerald-500/15 text-emerald-300/90 text-[11px] font-medium tracking-wide",
+        "inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-900/30 border border-emerald-500/15 text-emerald-300/90 text-xs font-medium tracking-wide",
         className
       )}
     >

@@ -14,7 +14,7 @@ export default function SkillsSection() {
               {s.items.map((item) => (
                 <li
                   key={item}
-                  className="px-3.5 py-1.5 rounded-full border border-emerald-500/15 bg-emerald-900/20 text-stone-300 text-sm hover:border-emerald-400/40 hover:text-stone-100 transition-colors"
+                  className="px-3.5 py-1.5 rounded-full border border-emerald-500/15 bg-emerald-900/20 text-stone-300 text-sm"
                 >
                   {item}
                 </li>

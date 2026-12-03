@@ -5,7 +5,7 @@ export const profile = {
   name: "Muhammad Raditya Alif Nugroho",
   shortName: "Ditya",
   role: "IT Business Analyst",
-  roleAccent: "with an engineer's toolkit.",
+  roleAccent: "with an engineer’s toolkit.",
   tagline:
     "4th-year Computer Engineering student at Universitas Indonesia, working where data, systems, and people meet. I help teams decide what to build, and make sure it gets built right.",
   intro:
@@ -95,7 +95,7 @@ export const projects = [
     title: "Maling Pusing",
     subtitle: "2D stealth game",
     description:
-      "Designed the game's architecture and enemy behaviour logic with UML class diagrams, and integrated Unity (C#) with a Java Spring Boot backend over REST for authentication and leaderboards.",
+      "Designed the game’s architecture and enemy behaviour logic with UML class diagrams, and integrated Unity (C#) with a Java Spring Boot backend over REST for authentication and leaderboards.",
     tags: ["Unity", "C#", "Spring Boot", "REST API"],
     glyph: "game",
   },

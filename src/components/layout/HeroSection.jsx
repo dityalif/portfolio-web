@@ -6,19 +6,19 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="min-h-[100svh] w-full flex items-center justify-center px-6 pt-28 pb-16 md:py-24 overflow-hidden relative"
+      className="min-h-[100svh] w-full flex items-center justify-center px-6 pt-24 pb-16 md:py-24 overflow-hidden relative"
     >
       {/* Background pattern + glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(#e7e5e4_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.04] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[720px] rounded-full bg-emerald-500/[0.07] blur-3xl pointer-events-none" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(#e7e5e4_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.04] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
+      <div aria-hidden="true" className="absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[720px] rounded-full bg-emerald-500/[0.07] blur-3xl pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
         {/* Photo */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="md:col-span-5 w-full max-w-[260px] sm:max-w-[300px] md:max-w-[340px] mx-auto relative order-1"
+          initial={{ opacity: 0.001, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="md:col-span-5 w-full max-w-[240px] sm:max-w-[300px] md:max-w-[340px] mx-auto relative order-1"
         >
           <div className="absolute -inset-4 border border-emerald-500/10 rounded-[2.5rem] pointer-events-none hidden sm:block" />
           <div className="relative aspect-[3/4] w-full rounded-3xl overflow-hidden border border-emerald-800/30 bg-emerald-900/10 shadow-2xl group">
@@ -27,21 +27,23 @@ export default function HeroSection() {
               alt={`Portrait of ${profile.name}`}
               width="900"
               height="1200"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
             />
             <div className="absolute inset-0 rounded-3xl border border-white/5 pointer-events-none" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-70" />
 
             {/* Current role badge */}
-            <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-emerald-500/20 bg-ink/70 backdrop-blur-md px-4 py-3">
-              <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-emerald-400/90">
-                <span className="relative flex h-2 w-2">
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 rounded-xl sm:rounded-2xl border border-emerald-500/20 bg-ink/70 backdrop-blur-md px-3 py-2.5 sm:px-4 sm:py-3">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-emerald-400/90">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
                 </span>
                 Currently
               </div>
-              <p className="mt-1 text-sm text-stone-200 leading-snug">
+              <p className="mt-1 text-[13px] sm:text-sm text-stone-200 leading-snug text-pretty">
                 {profile.current.role} <span className="text-stone-400">at</span> {profile.current.org}
               </p>
             </div>
@@ -50,20 +52,20 @@ export default function HeroSection() {
 
         {/* Text */}
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+          initial={{ opacity: 0.001, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           className="md:col-span-7 text-left flex flex-col items-start order-2"
         >
           <div className="mb-6 inline-flex items-center gap-3">
-            <span className="h-px w-8 bg-emerald-500/50" />
-            <span className="text-emerald-400 font-medium tracking-[0.15em] text-sm md:text-base uppercase">
-              Hello, I'm {profile.shortName}
-            </span>
+            <span className="h-px w-8 bg-emerald-500/50" aria-hidden="true" />
+            <p className="text-emerald-400 font-medium tracking-[0.15em] text-sm md:text-base uppercase">
+              {profile.name}
+            </p>
           </div>
 
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight mb-6 text-stone-100 leading-[1.05]">
-            {profile.role}
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight mb-6 text-stone-100 leading-[1.05] text-balance">
+            {profile.role}{" "}
             <span className="block mt-2 text-4xl sm:text-5xl lg:text-6xl text-stone-400 font-serif italic font-normal">
               {profile.roleAccent}
             </span>
@@ -97,9 +99,9 @@ export default function HeroSection() {
           </div>
 
           <div className="mt-12 pt-8 border-t border-emerald-900/30 w-full">
-            <p className="text-emerald-300/60 text-xs font-mono tracking-[0.2em] uppercase mb-4">
+            <h2 className="text-emerald-300/70 text-xs font-mono tracking-[0.2em] uppercase mb-4">
               Core Stack
-            </p>
+            </h2>
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-stone-300/80">
               {profile.coreStack.map((item) => (
                 <li key={item}>{item}</li>
