@@ -156,8 +156,8 @@ export const skills = [
 
 export const navLinks = [
   { name: "About", href: "#about" },
-  { name: "Work", href: "#work" },
   { name: "Experience", href: "#experience" },
+  { name: "Work", href: "#work" },
   { name: "Skills", href: "#skills" },
   { name: "Credentials", href: "#credentials" },
 ];

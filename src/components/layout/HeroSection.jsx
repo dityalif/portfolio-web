@@ -20,7 +20,7 @@ export default function HeroSection() {
           <SplitReveal
             text={profile.displayName}
             delay={120}
-            className="block font-display text-[clamp(3.25rem,14.5vw,11.5rem)] font-extrabold leading-[0.88] tracking-[-0.045em]"
+            className="block font-display text-[clamp(2.75rem,10vw,7.5rem)] font-extrabold leading-[0.88] tracking-[-0.045em]"
           />{" "}
           <span
             {...fade(620)}

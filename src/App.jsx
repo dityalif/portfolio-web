@@ -21,8 +21,8 @@ function App() {
       <main id="main" tabIndex={-1} className="focus:outline-none focus-visible:ring-0">
         <HeroSection />
         <AboutSection />
-        <WorkSection />
         <ExperienceSection />
+        <WorkSection />
         <SkillsSection />
         <CredentialsSection />
         <ContactSection />

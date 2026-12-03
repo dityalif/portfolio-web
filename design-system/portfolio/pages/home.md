@@ -39,7 +39,7 @@ One deep navy, no bright or sky blue. Accent marks things you can click, the
 - No glows, gradients, dot grids or glass effects.
 
 ## Section order
-Hero → proof strip → About → Work → Experience → Skills → Credentials → Contact
+Hero → proof strip → About → Experience → Work → Skills → Credentials → Contact
 (inverted block) → Footer.
 
 ## Motion
