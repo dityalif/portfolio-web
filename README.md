@@ -1,16 +1,33 @@
-# React + Vite
+# Raditya Alif · Personal Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Muhammad Raditya Alif Nugroho, built with React 19, Vite, Tailwind CSS, and Framer Motion.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+npm run lint
+```
 
-## React Compiler
+## Updating content
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+All text (experience, projects, education, skills, links) lives in **`src/data/profile.js`**. Edit that file; the components only handle layout.
 
-## Expanding the ESLint configuration
+- Portrait: `src/assets/images/SelfPortrait.webp`
+- Downloadable CV: `public/cv/CV-Muhammad-Raditya-Alif.pdf` (replace the file, keep the name)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Structure
+
+```
+src/
+  data/profile.js            content
+  components/layout/         Navbar, Hero
+  components/sections/       About, Experience, Projects, Education, Skills, Contact
+  components/ui/             Section helpers, 3D card
+```
+
+## Deploy
+
+Any static host works. On Vercel or Netlify, import the repo and use the defaults (build `npm run build`, output `dist`).

@@ -1,8 +1,8 @@
-const defaultTheme = require("tailwindcss/defaultTheme");
-const colors = require("tailwindcss/colors");
-const {
-  default: flattenColorPalette,
-} = require("tailwindcss/lib/util/flattenColorPalette");
+import defaultTheme from "tailwindcss/defaultTheme";
+import tailwindAnimate from "tailwindcss-animate";
+import flattenColorPaletteModule from "tailwindcss/lib/util/flattenColorPalette.js";
+
+const flattenColorPalette = flattenColorPaletteModule.default ?? flattenColorPaletteModule;
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -12,7 +12,17 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["Inter", ...defaultTheme.fontFamily.sans],
+        serif: ["'Instrument Serif'", ...defaultTheme.fontFamily.serif],
+        mono: ["'JetBrains Mono'", ...defaultTheme.fontFamily.mono],
+      },
       colors: {
+        ink: {
+          DEFAULT: "#011611",
+          deep: "#01120d",
+          raised: "#022c22",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -55,7 +65,7 @@ export default {
     },
   },
   plugins: [
-    require("tailwindcss-animate"),
+    tailwindAnimate,
     addVariablesForColors,
   ],
 }
