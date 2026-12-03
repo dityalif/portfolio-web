@@ -31,7 +31,7 @@ export const experiences = [
   {
     role: "IT Business Analyst Intern",
     org: "Adaro Mining Technologies",
-    period: "2026 – Present",
+    period: "Sep 2026 – Present",
     current: true,
     point: "Gathering requirements and mapping processes into system specs.",
     tags: ["Requirements", "Process Mapping", "Stakeholders"],

@@ -30,7 +30,7 @@ export default function AboutSection() {
             height="1200"
             loading="lazy"
             decoding="async"
-            className="photo-wipe aspect-[3/4] w-full max-w-xs bg-line object-cover grayscale transition-[filter] duration-700 hover:grayscale-0 lg:max-w-none"
+            className="photo-wipe aspect-[3/4] w-full max-w-xs bg-line object-cover lg:max-w-none"
           />
         </Reveal>
 

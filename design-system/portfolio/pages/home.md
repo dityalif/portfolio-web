@@ -34,7 +34,7 @@ One deep navy, no bright or sky blue. Accent marks things you can click, the
   separated by 1px hairlines. Prefer hairlines and whitespace over cards.
 - Sharp edges: every radius is 0 (Tailwind `borderRadius` is overridden in
   `tailwind.config.js`), including buttons, tags, images and the favicon.
-- Photos: grayscale, fixed ratio (portrait 3:4), no frame or shadow. The
+- Photos: natural color, fixed ratio (portrait 3:4), no frame or shadow. The
   portrait lives in About (left column on lg), not in the hero.
 - No glows, gradients, dot grids or glass effects.
 
