@@ -26,7 +26,7 @@ src/
   components/layout/         Navbar, Hero, Footer
   components/sections/       About, Work, Experience, Skills, Credentials, Contact
   components/ui/Section.jsx  Section, Container, Reveal, StatusPill, MetaList
-  components/ui/Motion.jsx   SplitReveal, CountUp, Scramble (no animation library)
+  components/ui/Motion.jsx   SplitReveal, CountUp, TextRoll (no animation library)
   components/ui/Icons.jsx    inline SVG arrows
   index.css                  color tokens (light + dark) and reveal animation
 design-system/portfolio/     design rules (MASTER.md + pages/home.md overrides)

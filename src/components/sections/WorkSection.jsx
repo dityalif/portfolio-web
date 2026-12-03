@@ -43,7 +43,7 @@ export default function WorkSection() {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="outline-none focus-visible:ring-0 after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-accent"
+                        className="outline-none focus-visible:ring-0 after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-accent-text"
                       >
                         {project.title}
                         <span className="sr-only"> (view code, opens in a new tab)</span>
@@ -77,7 +77,7 @@ export default function WorkSection() {
                     {linked && (
                       <span
                         aria-hidden="true"
-                        className="shrink-0 text-sm font-semibold text-accent transition-[color,transform] duration-300 group-hover:text-bg motion-safe:group-hover:translate-x-1"
+                        className="shrink-0 text-sm font-semibold text-accent-text transition-[color,transform] duration-300 group-hover:text-bg motion-safe:group-hover:translate-x-1"
                       >
                         <span className="inline-flex items-center gap-1">
                           Code <ArrowUpRight />

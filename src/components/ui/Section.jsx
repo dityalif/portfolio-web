@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { cn } from "../../lib/utils";
-import { Scramble } from "./Motion";
 
 /**
  * Fades content in (opacity + 10px rise) the first time it enters the viewport.
@@ -56,12 +55,9 @@ export function Section({ id, label, lead, className, children }) {
     <section id={id} aria-labelledby={headingId} className={cn("scroll-mt-16 border-t border-line", className)}>
       <Container className="grid grid-cols-1 gap-x-8 gap-y-8 py-20 md:grid-cols-12 md:py-28">
         <div className="md:col-span-3">
-          <h2
-            id={headingId}
-            className="font-sans text-sm font-semibold uppercase tracking-[0.08em] text-fg md:sticky md:top-24"
-          >
-            <Scramble text={label} on="view" />
-          </h2>
+          <SectionLabel id={headingId} className="md:sticky md:top-24">
+            {label}
+          </SectionLabel>
         </div>
         <div className="min-w-0 md:col-span-9">
           {lead && (
@@ -79,16 +75,36 @@ export function Section({ id, label, lead, className, children }) {
   );
 }
 
-/** Small "current" status pill. */
+/**
+ * Section heading in the label column: a short rule draws in, then the
+ * uppercase label settles (see .label-rule in index.css).
+ */
+export function SectionLabel({ id, className, children }) {
+  return (
+    <Reveal
+      as="h2"
+      id={id}
+      className={cn(
+        "flex items-center gap-3 font-sans text-sm font-semibold uppercase tracking-[0.08em] text-fg",
+        className
+      )}
+    >
+      <span aria-hidden="true" className="label-rule h-px w-8 bg-current" />
+      {children}
+    </Reveal>
+  );
+}
+
+/** Small square "current" tag. */
 export function StatusPill({ children, className }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent",
+        "inline-flex items-center gap-1.5 border border-line px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-fg",
         className
       )}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+      <span className="h-1.5 w-1.5 bg-accent-text" aria-hidden="true" />
       {children}
     </span>
   );

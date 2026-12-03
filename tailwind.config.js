@@ -11,6 +11,17 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    // Sharp edges everywhere: every radius utility resolves to 0.
+    borderRadius: {
+      none: "0",
+      DEFAULT: "0",
+      sm: "0",
+      md: "0",
+      lg: "0",
+      xl: "0",
+      "2xl": "0",
+      full: "0",
+    },
     extend: {
       fontFamily: {
         sans: ["Inter", ...defaultTheme.fontFamily.sans],
@@ -25,8 +36,8 @@ export default {
         line: token("line"),
         accent: {
           DEFAULT: token("accent"),
-          soft: token("accent-soft"),
           fg: token("on-accent"),
+          text: token("accent-text"),
         },
       },
       maxWidth: {

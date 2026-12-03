@@ -20,7 +20,7 @@ export default function ExperienceSection() {
               aria-hidden="true"
               className={cn(
                 "absolute -left-[4px] top-1.5 h-[9px] w-[9px] border",
-                exp.current ? "border-accent bg-accent" : "border-fg bg-bg"
+                exp.current ? "border-accent-text bg-accent-text" : "border-fg bg-bg"
               )}
             />
             <p className="text-sm tabular-nums text-subtle md:col-span-2 md:pt-1">{exp.period}</p>

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { cn } from "../../lib/utils";
 
 // Small, dependency-free motion primitives. Each one renders its final text
@@ -102,76 +102,24 @@ export function CountUp({ value, className, duration = 1400 }) {
   );
 }
 
-const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const LOWER = "abcdefghijklmnopqrstuvwxyz";
-const DIGIT = "0123456789";
-const pick = (set) => set[Math.floor(Math.random() * set.length)];
-const glyphFor = (ch) => {
-  if (ch >= "A" && ch <= "Z") return pick(UPPER);
-  if (ch >= "a" && ch <= "z") return pick(LOWER);
-  if (ch >= "0" && ch <= "9") return pick(DIGIT);
-  return ch;
-};
-
 /**
- * Letters shuffle briefly, then settle left to right.
- * on="hover": runs when the nearest link or button is hovered or focused.
- * on="view":  runs once, the first time the text scrolls into view.
+ * Letters roll up and a copy rolls in from below, staggered left to right,
+ * when the nearest `.group` ancestor (link or button) is hovered or focused.
+ * Pure CSS: see .text-roll in index.css.
  */
-export function Scramble({ text, on = "hover", className }) {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    let raf = 0;
-
-    const run = () => {
-      cancelAnimationFrame(raf);
-      const start = performance.now();
-      const duration = Math.min(700, Math.max(320, text.length * 40));
-      let last = 0;
-      const tick = (now) => {
-        const p = Math.min((now - start) / duration, 1);
-        if (now - last > 45 || p === 1) {
-          last = now;
-          const settled = Math.floor(p * text.length);
-          el.textContent = [...text].map((ch, i) => (i < settled ? ch : glyphFor(ch))).join("");
-        }
-        if (p < 1) raf = requestAnimationFrame(tick);
-        else el.textContent = text;
-      };
-      raf = requestAnimationFrame(tick);
-    };
-
-    let stop;
-    if (on === "view") {
-      stop = onFirstView(el, run);
-    } else {
-      const host = el.closest("a, button") ?? el;
-      host.addEventListener("pointerenter", run);
-      host.addEventListener("focus", run);
-      stop = () => {
-        host.removeEventListener("pointerenter", run);
-        host.removeEventListener("focus", run);
-      };
-    }
-
-    return () => {
-      stop();
-      cancelAnimationFrame(raf);
-      el.textContent = text;
-    };
-  }, [text, on]);
-
+export function TextRoll({ text, className }) {
   return (
-    <span className={cn("relative inline-block whitespace-nowrap", className)}>
+    <span className={cn("text-roll", className)}>
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true" className="invisible">
-        {text}
-      </span>
-      <span aria-hidden="true" ref={ref} className="absolute inset-0">
-        {text}
+      <span aria-hidden="true" className="whitespace-nowrap">
+        {[...text].map((ch, i) => {
+          const c = ch === " " ? "\u00a0" : ch;
+          return (
+            <span key={i} className="text-roll-char" data-ch={c} style={{ "--i": i }}>
+              {c}
+            </span>
+          );
+        })}
       </span>
     </span>
   );

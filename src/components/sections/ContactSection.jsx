@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Container, Reveal } from "../ui/Section";
-import { Scramble } from "../ui/Motion";
+import { Container, Reveal, SectionLabel } from "../ui/Section";
+import { TextRoll } from "../ui/Motion";
 import { ArrowDown, ArrowUpRight } from "../ui/Icons";
 import { profile } from "../../data/profile";
 
@@ -28,9 +28,9 @@ export default function ContactSection() {
     <section id="contact" aria-labelledby="contact-heading" className="inverted-block scroll-mt-16 bg-fg text-bg">
       <Container className="grid grid-cols-1 gap-x-8 gap-y-8 py-20 md:grid-cols-12 md:py-28">
         <div className="md:col-span-3">
-          <h2 id="contact-heading" className="font-sans text-sm font-semibold uppercase tracking-[0.08em]">
-            <Scramble text="Contact" on="view" />
-          </h2>
+          <SectionLabel id="contact-heading" className="text-bg">
+            Contact
+          </SectionLabel>
         </div>
 
         <Reveal className="md:col-span-9">
@@ -48,9 +48,9 @@ export default function ContactSection() {
             <button
               type="button"
               onClick={copyEmail}
-              className="self-start rounded-md border border-bg/30 px-4 py-2.5 text-sm font-semibold transition-colors duration-150 hover:bg-bg/10 sm:self-auto"
+              className="group self-start border border-bg/30 px-4 py-2.5 text-sm font-semibold transition-colors duration-150 hover:border-bg sm:self-auto"
             >
-              {copied ? "Copied" : "Copy email"}
+              <TextRoll key={copied ? "copied" : "copy"} text={copied ? "Copied" : "Copy email"} />
             </button>
             <span className="sr-only" role="status" aria-live="polite">
               {copied ? "Email address copied to clipboard" : ""}

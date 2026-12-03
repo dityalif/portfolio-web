@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { cn } from "../../lib/utils";
 import { navLinks } from "../../data/profile";
-import { Scramble } from "../ui/Motion";
+import { TextRoll } from "../ui/Motion";
 import { ArrowRight } from "../ui/Icons";
 
 function useActiveSection(ids) {
@@ -75,7 +75,7 @@ export default function Navbar() {
       )}
     >
       {/* Reading progress, driven by page scroll (CSS scroll timeline) */}
-      <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent" />
+      <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent-text" />
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
         <a
           href="#home"
@@ -96,11 +96,11 @@ export default function Navbar() {
                     href={link.href}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
-                      "relative block px-3 py-2 text-sm font-medium transition-colors duration-150",
+                      "group relative block px-3 py-2 text-sm font-medium transition-colors duration-150",
                       isActive ? "text-fg" : "text-muted hover:text-fg"
                     )}
                   >
-                    <Scramble text={link.name} />
+                    <TextRoll text={link.name} />
                     <span
                       aria-hidden="true"
                       className={cn(
@@ -119,9 +119,9 @@ export default function Navbar() {
           <a
             href="#contact"
             onClick={close}
-            className="rounded-md bg-fg px-4 py-2 text-sm font-semibold text-bg transition-colors duration-150 hover:bg-accent hover:text-accent-fg"
+            className="group bg-fg px-4 py-2 text-sm font-semibold text-bg transition-colors duration-150 hover:bg-accent hover:text-accent-fg"
           >
-            Contact
+            <TextRoll text="Contact" />
           </a>
           <button
             type="button"
@@ -130,7 +130,7 @@ export default function Navbar() {
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
             onClick={() => setIsMenuOpen((v) => !v)}
-            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-fg transition-colors hover:bg-line/60 md:hidden"
+            className="-mr-2 flex h-11 w-11 items-center justify-center text-fg transition-colors hover:bg-line/60 md:hidden"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {isMenuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}

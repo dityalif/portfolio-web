@@ -1,9 +1,8 @@
-import portrait from "../../assets/images/SelfPortrait.webp";
 import { profile, proof } from "../../data/profile";
 import { Container, StatusPill } from "../ui/Section";
-import { SplitReveal, CountUp } from "../ui/Motion";
+import { SplitReveal, CountUp, TextRoll } from "../ui/Motion";
 
-// Load sequence: status line, name (per character), then role, copy, photo.
+// Load sequence: status line, name (per character), then role, copy, actions.
 const fade = (ms) => ({ className: "hero-fade", style: { "--d": `${ms}ms` } });
 
 export default function HeroSection() {
@@ -31,44 +30,32 @@ export default function HeroSection() {
           </span>
         </h1>
 
-        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 md:mt-14 md:grid-cols-12 md:items-end">
-          <div {...fade(760)} className="hero-fade md:col-span-7">
-            <p className="max-w-md text-pretty text-xl leading-relaxed text-muted">{profile.tagline}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={profile.cv}
-                download
-                className="group inline-flex items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 font-semibold text-accent-fg transition-colors duration-150 hover:bg-accent/90"
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 md:mt-14 md:grid-cols-12 md:items-end">
+          <p {...fade(760)} className="hero-fade max-w-md text-pretty text-xl leading-relaxed text-muted md:col-span-6">
+            {profile.tagline}
+          </p>
+          <div {...fade(860)} className="hero-fade flex flex-col gap-3 sm:flex-row md:col-span-6 md:justify-end">
+            <a
+              href={profile.cv}
+              download
+              className="group inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 font-semibold text-accent-fg transition-colors duration-150 hover:bg-fg hover:text-bg"
+            >
+              <TextRoll text="Download CV" />
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-y-0.5"
               >
-                Download CV
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-y-0.5"
-                >
-                  <path d="M10 3a1 1 0 0 1 1 1v7.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L9 11.6V4a1 1 0 0 1 1-1ZM4 15a1 1 0 0 1 1 1h10a1 1 0 1 1 0 2H5a2 2 0 0 1-2-2 1 1 0 0 1 1-1Z" />
-                </svg>
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center rounded-md border border-line bg-surface px-5 py-3 font-semibold text-fg transition-colors duration-150 hover:border-fg"
-              >
-                Get in touch
-              </a>
-            </div>
-          </div>
-
-          <div {...fade(880)} className="hero-fade md:col-span-4 md:col-start-9">
-            <img
-              src={portrait}
-              alt={`Portrait of ${profile.name}`}
-              width="900"
-              height="1200"
-              fetchPriority="high"
-              decoding="async"
-              className="aspect-[4/5] w-40 rounded-md bg-line object-cover sm:w-52 md:ml-auto md:w-full md:max-w-[240px]"
-            />
+                <path d="M10 3a1 1 0 0 1 1 1v7.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L9 11.6V4a1 1 0 0 1 1-1ZM4 15a1 1 0 0 1 1 1h10a1 1 0 1 1 0 2H5a2 2 0 0 1-2-2 1 1 0 0 1 1-1Z" />
+              </svg>
+            </a>
+            <a
+              href="#contact"
+              className="group inline-flex items-center justify-center border border-fg px-5 py-3 font-semibold text-fg transition-colors duration-150 hover:bg-fg hover:text-bg"
+            >
+              <TextRoll text="Get in touch" />
+            </a>
           </div>
         </div>
       </Container>
