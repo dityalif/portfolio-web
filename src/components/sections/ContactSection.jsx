@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Section, Reveal } from "../ui/Section";
+import { Container, Reveal, SectionLabel } from "../ui/Section";
+import { TextRoll } from "../ui/Motion";
+import { ArrowDown, ArrowUpRight } from "../ui/Icons";
 import { profile } from "../../data/profile";
 
 const links = [
@@ -21,74 +23,65 @@ export default function ContactSection() {
     }
   };
 
+  // Inverted block: the page's foreground color becomes the background.
   return (
-    <>
-      <Section id="contact" className="bg-ink-deep overflow-hidden">
-        <div className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2 w-[900px] h-[500px] rounded-full bg-emerald-500/[0.08] blur-3xl pointer-events-none" />
+    <section id="contact" aria-labelledby="contact-heading" className="inverted-block scroll-mt-16 bg-fg text-bg">
+      <Container className="grid grid-cols-1 gap-x-8 gap-y-8 py-20 md:grid-cols-12 md:py-28">
+        <div className="md:col-span-3">
+          <SectionLabel id="contact-heading" className="text-bg">
+            Contact
+          </SectionLabel>
+        </div>
 
-        <Reveal className="relative text-center max-w-3xl mx-auto">
-          <div className="flex items-center justify-center gap-3 mb-6 font-mono text-xs tracking-[0.2em] uppercase text-emerald-400/80">
-            <span>06</span>
-            <span className="h-px w-8 bg-emerald-500/40" />
-            <span>Contact</span>
-          </div>
-          <h2 className="text-5xl md:text-7xl font-semibold tracking-tight text-stone-100 leading-[1.05]">
-            Let's build something{" "}
-            <span className="font-serif italic font-normal text-emerald-400">useful.</span>
-          </h2>
-          <p className="mt-6 text-stone-400 text-lg leading-relaxed">
-            Open to conversations about business analysis, business intelligence, and solutions roles,
-            or just a good project idea. My inbox is always open.
+        <Reveal className="md:col-span-9">
+          <p className="max-w-3xl text-balance font-display text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] md:text-7xl">
+            Let’s build something useful.
           </p>
-
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <p className="mt-5 text-bg/75">Open to BA, BI, and solutions roles.</p>
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-lg bg-stone-200 text-ink font-semibold hover:bg-white transition-colors shadow-lg shadow-emerald-900/30 w-full sm:w-auto"
+              className="break-all font-display text-2xl font-semibold underline decoration-bg/40 underline-offset-[6px] transition-[text-decoration-color] duration-150 hover:decoration-bg md:text-3xl"
             >
               {profile.email}
             </a>
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center justify-center py-3.5 px-6 rounded-lg border border-emerald-800/50 text-stone-300 font-medium hover:bg-emerald-900/20 hover:text-stone-100 transition-colors w-full sm:w-auto"
-              aria-live="polite"
+              className="group self-start border border-bg/30 px-4 py-2.5 text-sm font-semibold transition-colors duration-150 hover:border-bg sm:self-auto"
             >
-              {copied ? "Copied ✓" : "Copy email"}
+              <TextRoll key={copied ? "copied" : "copy"} text={copied ? "Copied" : "Copy email"} />
             </button>
+            <span className="sr-only" role="status" aria-live="polite">
+              {copied ? "Email address copied to clipboard" : ""}
+            </span>
           </div>
-        </Reveal>
 
-        <Reveal delay={0.15} className="relative mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
-          {links.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              {...(l.download ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
-              className="group flex items-center justify-between rounded-2xl border border-emerald-500/15 bg-ink/60 hover:border-emerald-400/40 hover:bg-emerald-900/20 transition-colors px-5 py-4"
-            >
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-emerald-400/80">{l.label}</p>
-                <p className="mt-1 text-stone-200">{l.handle}</p>
-              </div>
-              <span className="text-stone-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true">
-                ↗
-              </span>
-            </a>
-          ))}
+          <ul className="mt-14 grid grid-cols-1 border-t border-bg/20 sm:grid-cols-3">
+            {links.map((l) => (
+              <li key={l.label} className="border-b border-bg/20 sm:border-b-0 sm:border-l sm:first:border-l-0 sm:[&:first-child>a]:pl-0">
+                <a
+                  href={l.href}
+                  {...(l.download ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
+                  className="group flex items-center justify-between gap-4 py-5 sm:px-6"
+                >
+                  <span>
+                    <span className="block text-sm text-bg/70">{l.label}</span>
+                    <span className="mt-0.5 block font-semibold">{l.handle}</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-bg/60 transition-[color,transform] duration-150 group-hover:text-bg motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                  >
+                    {l.download ? <ArrowDown className="h-5 w-5" /> : <ArrowUpRight className="h-5 w-5" />}
+                  </span>
+                  {!l.download && <span className="sr-only">(opens in a new tab)</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
         </Reveal>
-      </Section>
-
-      <footer className="bg-ink-deep border-t border-emerald-900/20">
-        <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-stone-500">
-          <p>
-            © {new Date().getFullYear()} {profile.name}
-          </p>
-          <a href="#home" className="hover:text-emerald-400 transition-colors">
-            Back to top ↑
-          </a>
-        </div>
-      </footer>
-    </>
+      </Container>
+    </section>
   );
 }

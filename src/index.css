@@ -1,91 +1,261 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
- 
+
+/* Design tokens: see design-system/portfolio/pages/home.md */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
- 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
- 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
- 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
- 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
- 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
- 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
- 
-    --radius: 0.5rem;
+    --bg: 248 250 252;
+    --surface: 255 255 255;
+    --fg: 15 23 42;
+    --muted: 71 85 105;
+    --subtle: 100 116 139;
+    --line: 226 232 240;
+    /* Deep navy accent for fills (band, primary button); accent-text is the
+       readable accent for text, focus rings and markers on the page bg. */
+    --accent: 23 37 84;
+    --on-accent: 248 250 252;
+    --accent-text: 30 58 138;
+    color-scheme: light;
   }
- 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
- 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
- 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
- 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
- 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
- 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
- 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
- 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
- 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: 11 17 32;
+      --surface: 15 23 42;
+      --fg: 241 245 249;
+      --muted: 148 163 184;
+      --subtle: 125 139 160;
+      --line: 30 41 59;
+      --accent: 30 58 138;
+      --on-accent: 241 245 249;
+      --accent-text: 199 210 232;
+      color-scheme: dark;
+    }
   }
-}
- 
-@layer base {
+
+  /* Contact block is inverted (bg-fg / text-bg). In dark mode a full light
+     block is glaring, so swap in a raised navy surface with light text. */
+  @media (prefers-color-scheme: dark) {
+    .inverted-block {
+      --fg: 22 33 58;
+      --bg: 241 245 249;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
   * {
-    @apply border-border;
+    @apply border-line;
   }
   body {
-    @apply bg-ink text-stone-200 font-sans antialiased;
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
   }
   ::selection {
-    @apply bg-emerald-500/30 text-stone-50;
+    @apply bg-accent-text/20 text-fg;
+  }
+  a,
+  button {
+    touch-action: manipulation;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-emerald-400/70 ring-offset-2 ring-offset-ink rounded-md;
+    @apply outline-none ring-2 ring-accent-text ring-offset-2 ring-offset-bg;
+  }
+}
+
+@layer components {
+  /* Inline text link: underline that strengthens on hover */
+  .link {
+    @apply text-accent-text underline decoration-accent-text/30 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-accent-text;
+  }
+
+  /* Scroll reveal, driven by <Reveal> (IntersectionObserver) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 400ms ease-out,
+      transform 400ms ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Section label: a short rule draws in from the left, then the label settles */
+  .label-rule {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms cubic-bezier(0.7, 0, 0.2, 1) 120ms;
+  }
+  .is-visible .label-rule {
+    transform: scaleX(1);
+  }
+
+  /* Photos: wipe open from the bottom edge as they scroll in */
+  .photo-wipe {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1000ms cubic-bezier(0.7, 0, 0.2, 1) 100ms;
+  }
+  .is-visible .photo-wipe {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Text roll (TextRoll): each letter slides up and a copy rolls in from
+     below, staggered left to right. Runs on hover and keyboard focus. */
+  .text-roll {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+  }
+  .text-roll-char {
+    display: inline-block;
+    position: relative;
+    transition: transform 420ms cubic-bezier(0.7, 0, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 16ms);
+  }
+  .text-roll-char::after {
+    content: attr(data-ch);
+    position: absolute;
+    left: 0;
+    top: 100%;
+  }
+  .group:focus-visible .text-roll-char {
+    transform: translateY(-100%);
+  }
+  @media (hover: hover) {
+    .group:hover .text-roll-char {
+      transform: translateY(-100%);
+    }
+  }
+
+  /* 1. Hero name: characters rise from behind a per-word mask (SplitReveal) */
+  .split-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .split-char {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: rise 900ms cubic-bezier(0.2, 0.75, 0.15, 1) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Hero load sequence for everything around the name */
+  .hero-fade {
+    opacity: 0;
+    animation: fade-up 600ms ease-out forwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* 5. Scroll-driven pieces. Hidden or static where the browser lacks
+     scroll timelines, so nothing breaks there. */
+  .scroll-progress,
+  .timeline-progress {
+    display: none;
+  }
+}
+
+@keyframes rise {
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Page reading progress under the navbar */
+    .scroll-progress {
+      display: block;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    /* Work rows: the bottom rule draws itself as the row scrolls in */
+    .line-draw::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1px;
+      background: rgb(var(--fg));
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+
+    /* Experience: the line follows the middle of the viewport down the list */
+    .timeline {
+      view-timeline-name: --timeline;
+    }
+    .timeline-progress {
+      display: block;
+      animation: grow-y linear both;
+      animation-timeline: --timeline;
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal.is-visible,
+  .split-char,
+  .hero-fade,
+  .label-rule,
+  .text-roll-char,
+  .group:hover .text-roll-char,
+  .group:focus-visible .text-roll-char {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  .photo-wipe {
+    clip-path: none;
+    transition: none;
   }
 }

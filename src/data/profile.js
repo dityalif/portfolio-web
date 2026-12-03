@@ -1,15 +1,15 @@
 // Single source of truth for the site's content.
 // Edit this file to update text; components only handle layout.
+// Style: one line per item, start with a verb, keep a number when there is one.
 
 export const profile = {
   name: "Muhammad Raditya Alif Nugroho",
   shortName: "Ditya",
+  displayName: "Raditya Alif",
   role: "IT Business Analyst",
-  roleAccent: "with an engineer's toolkit.",
-  tagline:
-    "4th-year Computer Engineering student at Universitas Indonesia, working where data, systems, and people meet. I help teams decide what to build, and make sure it gets built right.",
-  intro:
-    "I sit between business and technology: turning stakeholder needs into clear requirements, data into decisions, and plans into shipped features. My background spans software engineering, databases, and networking, plus leading an 81-person robotics team.",
+  roleAccent: "with an engineer’s toolkit.",
+  tagline: "I help teams decide what to build, then make sure it ships right.",
+  intro: "I turn stakeholder needs into clear requirements, and data into decisions.",
   current: {
     role: "IT Business Analyst Intern",
     org: "Adaro Mining Technologies",
@@ -18,45 +18,36 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/radityalif",
   github: "https://github.com/dityalif",
   cv: "/cv/CV-Muhammad-Raditya-Alif.pdf",
-  coreStack: ["SQL", "PostgreSQL", "Python", "Neo4j", "Docker", "Linux", "Spring Boot", "Git"],
 };
 
-export const stats = [
-  { value: "5", label: "roles across industry, research & campus" },
+// Headline numbers for the accent band under the hero.
+export const proof = [
+  { value: "81", label: "members led at AUAV UI" },
   { value: "100+", label: "students mentored in lab courses" },
-  { value: "81", label: "members led as Vice President" },
-  { value: "3.53", label: "GPA, Computer Engineering UI" },
+  { value: "1st", label: "place, FIRA Indonesia Open 2025" },
 ];
 
 export const experiences = [
   {
     role: "IT Business Analyst Intern",
     org: "Adaro Mining Technologies",
-    period: "2026 – Present",
+    period: "Sep 2026 – Present",
     current: true,
-    points: [
-      "Working with business users and IT teams to gather requirements, map processes, and translate needs into clear system specifications.",
-    ],
+    point: "Gathering requirements and mapping processes into system specs.",
     tags: ["Requirements", "Process Mapping", "Stakeholders"],
   },
   {
     role: "Research Assistant",
     org: "RT Lab, NTUST (Taiwan)",
     period: "Jul 2026 – Aug 2026",
-    points: [
-      "Developed a data-driven 2D visualizer to map spatial TRP/PRS configurations across use-case scenarios (urban, rural, office) using existing Network Function datasets.",
-      "Documented daily technical logs and delivered weekly progress reports to mentors and supervising professors.",
-    ],
+    point: "Built a Python visualizer for 5G TRP/PRS positioning configs.",
     tags: ["Python", "Data Visualization", "5G Positioning"],
   },
   {
     role: "Software Engineer Intern",
     org: "DELOS",
     period: "Jan 2026 – Jul 2026",
-    points: [
-      "Supported the product lifecycle by translating PRDs into structured technical tasks, keeping features on time and aligned.",
-      "Maintained data integrity and resolved system discrepancies with SQL, keeping data reliable for product and operational decisions.",
-    ],
+    point: "Turned PRDs into dev tasks; fixed data discrepancies with SQL.",
     tags: ["SQL", "PRD", "Product Delivery"],
   },
   {
@@ -64,62 +55,63 @@ export const experiences = [
     org: "Netlab DTE FTUI",
     period: "Jul 2025 – Present",
     current: true,
-    points: [
-      "Mentored 100+ students across Computer Networks, Operating Systems, and Database Systems labs (Cisco Packet Tracer, Wireshark, Java, Linux, PostgreSQL).",
-      "Revitalized lab modules and case studies to keep the curriculum aligned with current industry standards.",
-    ],
+    point: "Mentored 100+ students across Networks, OS, and Database labs.",
     tags: ["Teaching", "Networking", "PostgreSQL"],
   },
   {
     role: "Vice President",
     org: "AUAV UI",
     period: "Nov 2024 – Nov 2025",
-    points: [
-      "Aligned technical and non-technical divisions (81 members) and external stakeholders (sponsors, university officials) around shared goals and timelines.",
-      "Set and tracked team performance targets, driving 1st Place at FIRA Indonesia Open 2025 and a Finals spot at KRTI 2025.",
-    ],
+    point: "Led 81 members to 1st at FIRA Indonesia Open and the KRTI 2025 finals.",
     tags: ["Leadership", "Strategic Planning", "Robotics"],
   },
 ];
 
+// summary: one line, max ~12 words.
+// facts: short label/value pairs shown beside the summary. Add an
+// { label: "Outcome", value: "..." } fact once you have a result to show.
 export const projects = [
   {
     title: "Doctor Stroke",
-    subtitle: "Post-stroke rehabilitation platform",
-    description:
-      "Led project scheduling and coordination across engineering and design with weekly 3P syncs (Progress, Problems, Plan). Designed the system architecture and database schema in UML to turn user requirements into a scalable solution.",
+    summary: "Rehab platform for post-stroke patients.",
+    facts: [
+      { label: "Role", value: "Project coordination, system design" },
+      { label: "Built", value: "UML architecture, DB schema, weekly 3P syncs" },
+    ],
     tags: ["System Design", "UML", "Project Management"],
-    glyph: "health",
   },
   {
     title: "Maling Pusing",
-    subtitle: "2D stealth game",
-    description:
-      "Designed the game's architecture and enemy behaviour logic with UML class diagrams, and integrated Unity (C#) with a Java Spring Boot backend over REST for authentication and leaderboards.",
+    summary: "2D stealth game with login and leaderboards.",
+    facts: [
+      { label: "Role", value: "Game architecture, backend integration" },
+      { label: "Built", value: "Enemy logic, Unity ↔ Spring Boot over REST" },
+    ],
     tags: ["Unity", "C#", "Spring Boot", "REST API"],
-    glyph: "game",
   },
   {
     title: "TRP/PRS Visualizer",
-    subtitle: "Research tool, RT Lab NTUST",
-    description:
-      "A 2D visualizer that maps spatial TRP/PRS positioning configurations for urban, rural, and office scenarios, built on existing Network Function datasets to make configuration trade-offs easy to see.",
+    summary: "Maps 5G positioning setups across urban, rural, and office scenarios.",
+    facts: [
+      { label: "Role", value: "Research assistant, RT Lab NTUST" },
+      { label: "Built", value: "2D visualizer on Network Function datasets" },
+    ],
     tags: ["Python", "Data Viz", "Networking"],
-    glyph: "signal",
   },
   {
     title: "This Portfolio",
-    subtitle: "Personal website",
-    description:
-      "Designed and built with React, Tailwind CSS, and Framer Motion. Content lives in one data file so it stays easy to update.",
-    tags: ["React", "Tailwind", "Framer Motion"],
-    glyph: "code",
+    summary: "The site you’re on.",
+    facts: [
+      { label: "Role", value: "Design and build" },
+      { label: "Built", value: "Swiss grid, light/dark tokens, 5 hand-rolled animations" },
+    ],
+    tags: ["React", "Tailwind", "Design Systems"],
     link: "https://github.com/dityalif/portfolio-web",
   },
 ];
 
 export const education = {
-  degree: "Bachelor of Engineering, Computer Engineering",
+  degree: "B.Eng. Computer Engineering",
   school: "Universitas Indonesia",
   period: "2023 – Present",
   gpa: "3.53 / 4.00",
@@ -130,29 +122,13 @@ export const certifications = [
   {
     title: "Google Project Management",
     issuer: "Google",
-    points: [
-      "End-to-end project management: initiation, planning, execution, and closing.",
-      "Agile and Scrum: managing lifecycles, tracking milestones, and streamlining workflows.",
-    ],
+    summary: "Agile, Scrum, and end-to-end project planning.",
   },
 ];
 
 export const achievements = [
-  {
-    title: "1st Place",
-    event: "FIRA Indonesia Open 2025",
-    detail: "Won with AUAV UI while serving as Vice President.",
-  },
-  {
-    title: "Finalist",
-    event: "KRTI 2025",
-    detail: "Kontes Robot Terbang Indonesia, national flying-robot contest.",
-  },
-  {
-    title: "Lab Assistant",
-    event: "Netlab DTE FTUI",
-    detail: "Selected to mentor 100+ students across three core lab courses.",
-  },
+  { title: "1st Place", event: "FIRA Indonesia Open 2025", detail: "As Vice President of AUAV UI" },
+  { title: "Finalist", event: "KRTI 2025", detail: "National flying-robot contest" },
 ];
 
 export const skills = [
@@ -181,7 +157,7 @@ export const skills = [
 export const navLinks = [
   { name: "About", href: "#about" },
   { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Education", href: "#education" },
+  { name: "Work", href: "#work" },
   { name: "Skills", href: "#skills" },
+  { name: "Credentials", href: "#credentials" },
 ];

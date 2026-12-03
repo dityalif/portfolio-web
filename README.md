@@ -1,6 +1,6 @@
 # Raditya Alif · Personal Website
 
-Personal portfolio of Muhammad Raditya Alif Nugroho, built with React 19, Vite, Tailwind CSS, and Framer Motion.
+Personal portfolio of Muhammad Raditya Alif Nugroho, built with React 19, Vite, and Tailwind CSS.
 
 ## Run locally
 
@@ -23,10 +23,17 @@ All text (experience, projects, education, skills, links) lives in **`src/data/p
 ```
 src/
   data/profile.js            content
-  components/layout/         Navbar, Hero
-  components/sections/       About, Experience, Projects, Education, Skills, Contact
-  components/ui/             Section helpers, 3D card
+  components/layout/         Navbar, Hero, Footer
+  components/sections/       About, Work, Experience, Skills, Credentials, Contact
+  components/ui/Section.jsx  Section, Container, Reveal, StatusPill, MetaList
+  components/ui/Motion.jsx   SplitReveal, CountUp, TextRoll (no animation library)
+  components/ui/Icons.jsx    inline SVG arrows
+  index.css                  color tokens (light + dark) and reveal animation
+design-system/portfolio/     design rules (MASTER.md + pages/home.md overrides)
 ```
+
+Projects take a one-line `summary` plus short `facts` (Role, Built, and an
+Outcome once you have one); see the comment above `projects` in `profile.js`.
 
 ## Deploy
 

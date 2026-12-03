@@ -1,35 +1,51 @@
-import { Section, SectionHeading, Reveal } from "../ui/Section";
-import { profile, stats } from "../../data/profile";
+import portrait from "../../assets/images/SelfPortrait.webp";
+import { Section, Reveal } from "../ui/Section";
+import { profile, education } from "../../data/profile";
 
+const facts = [
+  { term: "Now", detail: `${profile.current.role}, ${profile.current.org}` },
+  { term: "Study", detail: `${education.degree}, ${education.school}` },
+  { term: "Focus", detail: "Requirements, process mapping, SQL" },
+  { term: "Speaks", detail: "English, Bahasa Indonesia" },
+];
+
+// Mobile: statement, photo, facts. lg: photo on the left spanning both rows,
+// statement on top and facts anchored to the photo's bottom edge.
 export default function AboutSection() {
   return (
-    <Section id="about" className="bg-ink">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-        <div className="lg:col-span-7">
-          <SectionHeading index="01" eyebrow="About" title="Turning requirements" accent="into decisions." className="mb-8 md:mb-10" />
-          <Reveal className="space-y-5 text-stone-400 text-lg leading-relaxed">
-            <p>{profile.intro}</p>
-            <p>
-              Through my internship at DELOS and research at RT Lab NTUST, I worked hands-on with SQL and
-              structured data schemas. Leading AUAV UI taught me to explain technical work clearly to
-              non-technical stakeholders. Today I bring that mix to{" "}
-              <span className="text-stone-200">{profile.current.org}</span> as an {profile.current.role}.
-            </p>
-          </Reveal>
-        </div>
+    <Section id="about" label="About">
+      <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-9">
+        <Reveal
+          as="p"
+          className="text-balance font-display text-3xl font-semibold leading-[1.15] tracking-tight text-fg md:text-4xl lg:col-span-6 lg:col-start-4 lg:row-start-1"
+        >
+          {profile.intro}
+        </Reveal>
 
-        <div className="lg:col-span-5 grid grid-cols-2 gap-4 self-end">
-          {stats.map((s, i) => (
-            <Reveal
-              key={s.label}
-              delay={i * 0.08}
-              className="rounded-2xl border border-emerald-500/15 bg-ink-raised/40 p-5 md:p-6"
-            >
-              <div className="font-serif text-5xl md:text-6xl text-emerald-400 leading-none">{s.value}</div>
-              <p className="mt-3 text-sm text-stone-400 leading-snug">{s.label}</p>
-            </Reveal>
+        <Reveal delay={60} className="lg:col-span-3 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <img
+            src={portrait}
+            alt={`Portrait of ${profile.name}`}
+            width="900"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+            className="photo-wipe aspect-[3/4] w-full max-w-xs bg-line object-cover lg:max-w-none"
+          />
+        </Reveal>
+
+        <Reveal
+          as="dl"
+          delay={120}
+          className="divide-y divide-line self-end border-y border-line lg:col-span-6 lg:col-start-4 lg:row-start-2"
+        >
+          {facts.map((f) => (
+            <div key={f.term} className="grid grid-cols-3 gap-4 py-3.5">
+              <dt className="text-sm font-medium text-subtle">{f.term}</dt>
+              <dd className="col-span-2 text-sm leading-relaxed text-fg">{f.detail}</dd>
+            </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </Section>
   );

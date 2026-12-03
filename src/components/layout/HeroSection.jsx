@@ -1,112 +1,85 @@
-import { motion } from "framer-motion";
-import portrait from "../../assets/images/SelfPortrait.webp";
-import { profile } from "../../data/profile";
+import { profile, proof } from "../../data/profile";
+import { Container, StatusPill } from "../ui/Section";
+import { SplitReveal, CountUp, TextRoll } from "../ui/Motion";
+
+// Load sequence: status line, name (per character), then role, copy, actions.
+const fade = (ms) => ({ className: "hero-fade", style: { "--d": `${ms}ms` } });
 
 export default function HeroSection() {
   return (
-    <section
-      id="home"
-      className="min-h-[100svh] w-full flex items-center justify-center px-6 pt-28 pb-16 md:py-24 overflow-hidden relative"
-    >
-      {/* Background pattern + glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(#e7e5e4_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.04] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[720px] rounded-full bg-emerald-500/[0.07] blur-3xl pointer-events-none" />
+    <section id="home" aria-label="Introduction" className="pt-16">
+      <Container className="pb-14 pt-10 md:pb-20 md:pt-16">
+        <p {...fade(0)} className="hero-fade flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+          <StatusPill>Now</StatusPill>
+          <span>
+            {profile.current.role} at <span className="font-medium text-fg">{profile.current.org}</span>
+          </span>
+        </p>
 
-      <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
-        {/* Photo */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="md:col-span-5 w-full max-w-[260px] sm:max-w-[300px] md:max-w-[340px] mx-auto relative order-1"
-        >
-          <div className="absolute -inset-4 border border-emerald-500/10 rounded-[2.5rem] pointer-events-none hidden sm:block" />
-          <div className="relative aspect-[3/4] w-full rounded-3xl overflow-hidden border border-emerald-800/30 bg-emerald-900/10 shadow-2xl group">
-            <img
-              src={portrait}
-              alt={`Portrait of ${profile.name}`}
-              width="900"
-              height="1200"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 rounded-3xl border border-white/5 pointer-events-none" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-70" />
+        <h1 className="mt-6 text-fg md:mt-8">
+          <SplitReveal
+            text={profile.displayName}
+            delay={120}
+            className="block font-display text-[clamp(2.75rem,10vw,7.5rem)] font-extrabold leading-[0.88] tracking-[-0.045em]"
+          />{" "}
+          <span
+            {...fade(620)}
+            className="hero-fade mt-5 block max-w-3xl text-balance font-display text-2xl font-semibold leading-tight tracking-tight text-muted sm:text-3xl md:text-4xl"
+          >
+            {profile.role} {profile.roleAccent}
+          </span>
+        </h1>
 
-            {/* Current role badge */}
-            <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-emerald-500/20 bg-ink/70 backdrop-blur-md px-4 py-3">
-              <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-emerald-400/90">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                Currently
-              </div>
-              <p className="mt-1 text-sm text-stone-200 leading-snug">
-                {profile.current.role} <span className="text-stone-400">at</span> {profile.current.org}
-              </p>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Text */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="md:col-span-7 text-left flex flex-col items-start order-2"
-        >
-          <div className="mb-6 inline-flex items-center gap-3">
-            <span className="h-px w-8 bg-emerald-500/50" />
-            <span className="text-emerald-400 font-medium tracking-[0.15em] text-sm md:text-base uppercase">
-              Hello, I'm {profile.shortName}
-            </span>
-          </div>
-
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight mb-6 text-stone-100 leading-[1.05]">
-            {profile.role}
-            <span className="block mt-2 text-4xl sm:text-5xl lg:text-6xl text-stone-400 font-serif italic font-normal">
-              {profile.roleAccent}
-            </span>
-          </h1>
-
-          <p className="text-stone-400 text-lg leading-relaxed max-w-xl mb-10">
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 md:mt-14 md:grid-cols-12 md:items-end">
+          <p {...fade(760)} className="hero-fade max-w-md text-pretty text-xl leading-relaxed text-muted md:col-span-6">
             {profile.tagline}
           </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <motion.a
+          <div {...fade(860)} className="hero-fade flex flex-col gap-3 sm:flex-row md:col-span-6 md:justify-end">
+            <a
               href={profile.cv}
               download
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg bg-stone-200 text-ink font-semibold hover:bg-white transition-colors shadow-lg shadow-emerald-900/20"
+              className="group inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 font-semibold text-accent-fg transition-colors duration-150 hover:bg-fg hover:text-bg"
             >
-              Download CV
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
+              <TextRoll text="Download CV" />
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-y-0.5"
+              >
                 <path d="M10 3a1 1 0 0 1 1 1v7.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L9 11.6V4a1 1 0 0 1 1-1ZM4 15a1 1 0 0 1 1 1h10a1 1 0 1 1 0 2H5a2 2 0 0 1-2-2 1 1 0 0 1 1-1Z" />
               </svg>
-            </motion.a>
-            <motion.a
+            </a>
+            <a
               href="#contact"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center justify-center py-3 px-6 rounded-lg border border-emerald-800/50 text-stone-300 font-medium hover:bg-emerald-900/20 hover:text-stone-100 transition-colors"
+              className="group inline-flex items-center justify-center border border-fg px-5 py-3 font-semibold text-fg transition-colors duration-150 hover:bg-fg hover:text-bg"
             >
-              Get in touch
-            </motion.a>
+              <TextRoll text="Get in touch" />
+            </a>
           </div>
+        </div>
+      </Container>
 
-          <div className="mt-12 pt-8 border-t border-emerald-900/30 w-full">
-            <p className="text-emerald-300/60 text-xs font-mono tracking-[0.2em] uppercase mb-4">
-              Core Stack
-            </p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-stone-300/80">
-              {profile.coreStack.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </motion.div>
+      {/* Accent band: the three numbers that matter most */}
+      <div className="bg-accent text-accent-fg">
+        <Container>
+          <dl className="grid grid-cols-1 sm:grid-cols-3">
+            {proof.map((p) => (
+              <div
+                key={p.label}
+                className="flex flex-col-reverse gap-1 border-b border-accent-fg/20 py-7 last:border-b-0 sm:border-b-0 sm:border-l sm:px-8 sm:py-12 sm:first:border-l-0 sm:first:pl-0"
+              >
+                <dt className="text-sm font-medium text-accent-fg/85">{p.label}</dt>
+                <dd>
+                  <CountUp
+                    value={p.value}
+                    className="font-display text-6xl font-extrabold tracking-tight md:text-7xl"
+                  />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
       </div>
     </section>
   );
