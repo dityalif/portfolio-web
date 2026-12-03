@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "../../lib/utils";
 import { navLinks } from "../../data/profile";
 
@@ -27,161 +26,139 @@ const sectionIds = ["home", ...navLinks.map((l) => l.href.slice(1)), "contact"];
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const active = useActiveSection(sectionIds);
   const toggleRef = useRef(null);
   const firstLinkRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
     const main = document.getElementById("main");
-    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
     // Keep keyboard and screen-reader focus inside the open menu.
-    if (main) main.inert = isMobileMenuOpen;
+    if (main) main.inert = isMenuOpen;
+    if (!isMenuOpen) return;
 
-    if (!isMobileMenuOpen) return;
     firstLinkRef.current?.focus();
     const onKey = (e) => {
       if (e.key === "Escape") {
-        setIsMobileMenuOpen(false);
+        setIsMenuOpen(false);
         toggleRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isMobileMenuOpen]);
+  }, [isMenuOpen]);
 
   // Close the menu if the viewport grows past the mobile breakpoint.
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
-    const onChange = (e) => e.matches && setIsMobileMenuOpen(false);
+    const onChange = (e) => e.matches && setIsMenuOpen(false);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  const close = () => setIsMenuOpen(false);
+
   return (
-    <>
-      <div className="fixed top-4 md:top-6 left-0 right-0 z-50 flex justify-center px-4">
-        <motion.nav
-          initial={{ y: -20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          aria-label="Main"
-          className={cn(
-            "flex items-center gap-1 pl-4 pr-2 py-2 rounded-full border transition-[background-color,border-color,box-shadow] duration-300",
-            isScrolled || isMobileMenuOpen
-              ? "bg-ink/70 backdrop-blur-lg border-emerald-800/30 shadow-2xl shadow-black/40"
-              : "bg-ink/30 backdrop-blur-sm border-emerald-900/20"
-          )}
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-200",
+        isScrolled || isMenuOpen ? "border-line bg-bg/90 backdrop-blur-md" : "border-transparent bg-bg"
+      )}
+    >
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
+        <a
+          href="#home"
+          onClick={close}
+          className="font-display text-[15px] font-bold tracking-tight text-fg"
         >
-          <a
-            href="#home"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="font-serif italic text-xl text-emerald-400 hover:text-emerald-300 transition-colors px-1 py-2 mr-1 md:mr-2 leading-none"
-            aria-label="Back to top"
-          >
-            ra.
-          </a>
+          Raditya Alif
+          <span className="sr-only">, back to top</span>
+        </a>
 
-          <div className="h-4 w-px bg-emerald-900/50 mx-1 hidden md:block" aria-hidden="true" />
-
-          <div className="hidden md:flex items-center">
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = active === link.href.slice(1);
               return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  aria-current={isActive ? "location" : undefined}
-                  className={cn(
-                    "relative px-4 py-2 text-sm font-medium transition-colors",
-                    isActive ? "text-stone-100" : "text-stone-400 hover:text-stone-100"
-                  )}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-0 rounded-full bg-emerald-500/10"
-                      transition={{ type: "spring", stiffness: 400, damping: 35 }}
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    aria-current={isActive ? "location" : undefined}
+                    className={cn(
+                      "relative block px-3 py-2 text-sm font-medium transition-colors duration-150",
+                      isActive ? "text-fg" : "text-muted hover:text-fg"
+                    )}
+                  >
+                    {link.name}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute inset-x-3 -bottom-px h-0.5 bg-fg transition-opacity duration-150",
+                        isActive ? "opacity-100" : "opacity-0"
+                      )}
                     />
-                  )}
-                  <span className="relative">{link.name}</span>
-                </a>
+                  </a>
+                </li>
               );
             })}
-          </div>
+          </ul>
+        </nav>
 
-          <div className="h-4 w-px bg-emerald-900/50 mx-1 hidden md:block" aria-hidden="true" />
-
+        <div className="flex items-center gap-2">
           <a
             href="#contact"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="px-4 md:px-5 py-2 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 hover:text-emerald-300 text-sm font-semibold transition-colors border border-emerald-500/20"
+            onClick={close}
+            className="rounded-md bg-fg px-4 py-2 text-sm font-semibold text-bg transition-colors duration-150 hover:bg-accent hover:text-accent-fg"
           >
             Contact
           </a>
-
           <button
             type="button"
             ref={toggleRef}
-            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMobileMenuOpen}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
-            className="md:hidden flex items-center justify-center w-11 h-11 rounded-full text-stone-200 hover:bg-emerald-500/10 transition-colors"
-            onClick={() => setIsMobileMenuOpen((v) => !v)}
+            onClick={() => setIsMenuOpen((v) => !v)}
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-fg transition-colors hover:bg-line/60 md:hidden"
           >
-            <div className="w-5 h-4 flex flex-col justify-between" aria-hidden="true">
-              <motion.span
-                animate={isMobileMenuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-                className="w-full h-0.5 bg-current block origin-center"
-              />
-              <motion.span
-                animate={isMobileMenuOpen ? { opacity: 0 } : { opacity: 1 }}
-                className="w-full h-0.5 bg-current block"
-              />
-              <motion.span
-                animate={isMobileMenuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-                className="w-full h-0.5 bg-current block origin-center"
-              />
-            </div>
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {isMenuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
           </button>
-        </motion.nav>
+        </div>
       </div>
 
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-ink/95 backdrop-blur-xl md:hidden flex flex-col items-center justify-center"
-          >
-            <nav className="flex flex-col items-center gap-7" aria-label="Mobile">
-              {navLinks.map((link, index) => (
-                <motion.a
-                  key={link.name}
+      {isMenuOpen && (
+        <div className="fixed inset-x-0 bottom-0 top-16 -z-10 bg-fg/20 md:hidden" onClick={close} aria-hidden="true" />
+      )}
+      {isMenuOpen && (
+        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-line bg-bg md:hidden">
+          <ul className="mx-auto max-w-6xl px-6 py-2">
+            {navLinks.map((link, index) => (
+              <li key={link.name} className="border-b border-line last:border-b-0">
+                <a
                   ref={index === 0 ? firstLinkRef : undefined}
                   href={link.href}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.05 * index }}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="px-4 py-1 text-4xl font-serif italic text-stone-300 hover:text-emerald-400 transition-colors"
+                  onClick={close}
+                  className="flex items-center justify-between py-4 font-display text-2xl font-semibold tracking-tight text-fg"
                 >
                   {link.name}
-                </motion.a>
-              ))}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+                  <span className="text-subtle" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
   );
 }

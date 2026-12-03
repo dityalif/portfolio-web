@@ -2,32 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens: see design-system/portfolio/pages/home.md */
 @layer base {
+  :root {
+    --bg: 248 250 252;
+    --surface: 255 255 255;
+    --fg: 15 23 42;
+    --muted: 71 85 105;
+    --subtle: 100 116 139;
+    --line: 226 232 240;
+    --accent: 3 105 161;
+    --accent-soft: 224 242 254;
+    --on-accent: 255 255 255;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: 11 17 32;
+      --surface: 15 23 42;
+      --fg: 241 245 249;
+      --muted: 148 163 184;
+      --subtle: 125 139 160;
+      --line: 30 41 59;
+      --accent: 56 189 248;
+      --accent-soft: 12 45 72;
+      --on-accent: 11 17 32;
+      color-scheme: dark;
+    }
+  }
+
+  /* Contact block is inverted (bg-fg / text-bg). In dark mode a full light
+     block is glaring, so swap in a raised navy surface with light text. */
+  @media (prefers-color-scheme: dark) {
+    .inverted-block {
+      --fg: 22 33 58;
+      --bg: 241 245 249;
+    }
+  }
+
   html {
-    color-scheme: dark;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
   * {
-    @apply border-emerald-900/30;
+    @apply border-line;
   }
   body {
-    @apply bg-ink text-stone-200 font-sans antialiased;
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
   }
   ::selection {
-    @apply bg-emerald-500/30 text-stone-50;
+    @apply bg-accent/20 text-fg;
   }
   a,
   button {
     touch-action: manipulation;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-emerald-400/70 ring-offset-2 ring-offset-ink;
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg rounded-sm;
+  }
+}
+
+@layer components {
+  /* Inline text link: underline that strengthens on hover */
+  .link {
+    @apply text-accent underline decoration-accent/30 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-accent;
+  }
+
+  /* Scroll reveal, driven by <Reveal> (IntersectionObserver) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 400ms ease-out,
+      transform 400ms ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

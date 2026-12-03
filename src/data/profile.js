@@ -4,6 +4,7 @@
 export const profile = {
   name: "Muhammad Raditya Alif Nugroho",
   shortName: "Ditya",
+  displayName: "Raditya Alif",
   role: "IT Business Analyst",
   roleAccent: "with an engineer’s toolkit.",
   tagline:
@@ -18,14 +19,13 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/radityalif",
   github: "https://github.com/dityalif",
   cv: "/cv/CV-Muhammad-Raditya-Alif.pdf",
-  coreStack: ["SQL", "PostgreSQL", "Python", "Neo4j", "Docker", "Linux", "Spring Boot", "Git"],
 };
 
-export const stats = [
-  { value: "5", label: "roles across industry, research & campus" },
-  { value: "100+", label: "students mentored in lab courses" },
-  { value: "81", label: "members led as Vice President" },
-  { value: "3.53", label: "GPA, Computer Engineering UI" },
+// Headline numbers for the proof strip under the hero.
+export const proof = [
+  { value: "81", label: "members led as Vice President of AUAV UI" },
+  { value: "100+", label: "students mentored across three lab courses" },
+  { value: "1st", label: "place at FIRA Indonesia Open 2025" },
 ];
 
 export const experiences = [
@@ -82,6 +82,12 @@ export const experiences = [
   },
 ];
 
+// Each project can optionally carry case-study fields. When `problem` or
+// `outcome` is set, the Work section shows Problem / My role / Outcome
+// instead of `description`:
+//   problem: "What was broken or missing, and for whom."
+//   role:    "What you owned."
+//   outcome: "What changed, ideally with a number."
 export const projects = [
   {
     title: "Doctor Stroke",
@@ -111,8 +117,8 @@ export const projects = [
     title: "This Portfolio",
     subtitle: "Personal website",
     description:
-      "Designed and built with React, Tailwind CSS, and Framer Motion. Content lives in one data file so it stays easy to update.",
-    tags: ["React", "Tailwind", "Framer Motion"],
+      "Designed and built with React and Tailwind CSS on a Swiss-style grid, with light and dark themes from one set of tokens. Content lives in one data file so it stays easy to update.",
+    tags: ["React", "Tailwind", "Design Systems"],
     glyph: "code",
     link: "https://github.com/dityalif/portfolio-web",
   },
@@ -148,11 +154,6 @@ export const achievements = [
     event: "KRTI 2025",
     detail: "Kontes Robot Terbang Indonesia, national flying-robot contest.",
   },
-  {
-    title: "Lab Assistant",
-    event: "Netlab DTE FTUI",
-    detail: "Selected to mentor 100+ students across three core lab courses.",
-  },
 ];
 
 export const skills = [
@@ -180,8 +181,8 @@ export const skills = [
 
 export const navLinks = [
   { name: "About", href: "#about" },
+  { name: "Work", href: "#work" },
   { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Education", href: "#education" },
   { name: "Skills", href: "#skills" },
+  { name: "Credentials", href: "#credentials" },
 ];

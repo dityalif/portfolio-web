@@ -1,60 +1,112 @@
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { cn } from "../../lib/utils";
 
-export function Reveal({ children, className, delay = 0, as = "div" }) {
-  const Comp = motion[as];
+/**
+ * Fades content in (opacity + 10px rise) the first time it enters the viewport.
+ * Pure CSS transition toggled by IntersectionObserver; see .reveal in index.css.
+ */
+export function Reveal({ as: Comp = "div", delay = 0, className, style, children, ...rest }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) {
+      el.classList.add("is-visible");
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add("is-visible");
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -48px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <Comp
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
+      ref={ref}
+      className={cn("reveal", className)}
+      style={delay ? { ...style, "--reveal-delay": `${delay}ms` } : style}
+      {...rest}
     >
       {children}
     </Comp>
   );
 }
 
-export function SectionHeading({ index, eyebrow, title, accent, description, className }) {
-  return (
-    <Reveal className={cn("mb-12 md:mb-16 max-w-3xl", className)}>
-      <div className="flex items-center gap-3 mb-5 font-mono text-xs tracking-[0.2em] uppercase text-emerald-400/80">
-        <span>{index}</span>
-        <span className="h-px w-8 bg-emerald-500/40" aria-hidden="true" />
-        <span>{eyebrow}</span>
-      </div>
-      <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-stone-100 leading-[1.1] text-balance">
-        {title}{" "}
-        {accent && <span className="font-serif italic font-normal text-stone-400">{accent}</span>}
-      </h2>
-      {description && (
-        <p className="mt-5 text-stone-400 text-lg leading-relaxed">{description}</p>
-      )}
-    </Reveal>
-  );
+/** Page-width container on the 12-column grid. */
+export function Container({ className, children }) {
+  return <div className={cn("mx-auto w-full max-w-6xl px-6", className)}>{children}</div>;
 }
 
-export function Section({ id, className, children }) {
+/**
+ * Swiss-style section: a label column (sticky on md+) and a content column,
+ * separated from the previous section by a hairline.
+ */
+export function Section({ id, label, lead, className, children }) {
+  const headingId = `${id}-heading`;
   return (
-    <section
-      id={id}
-      className={cn("relative w-full scroll-mt-24 py-24 md:py-32 border-t border-emerald-900/20", className)}
-    >
-      <div className="relative z-10 max-w-6xl mx-auto px-6">{children}</div>
+    <section id={id} aria-labelledby={headingId} className={cn("scroll-mt-16 border-t border-line", className)}>
+      <Container className="grid grid-cols-1 gap-x-8 gap-y-8 py-20 md:grid-cols-12 md:py-28">
+        <div className="md:col-span-3">
+          <h2
+            id={headingId}
+            className="font-sans text-sm font-semibold uppercase tracking-[0.08em] text-fg md:sticky md:top-24"
+          >
+            {label}
+          </h2>
+        </div>
+        <div className="min-w-0 md:col-span-9">
+          {lead && (
+            <Reveal
+              as="p"
+              className="mb-12 max-w-3xl text-balance font-display text-3xl font-semibold leading-[1.15] tracking-tight text-fg md:mb-16 md:text-4xl"
+            >
+              {lead}
+            </Reveal>
+          )}
+          {children}
+        </div>
+      </Container>
     </section>
   );
 }
 
-export function Tag({ children, className }) {
+/** Small "current" status pill. */
+export function StatusPill({ children, className }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-900/30 border border-emerald-500/15 text-emerald-300/90 text-xs font-medium tracking-wide",
+        "inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent",
         className
       )}
     >
+      <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
       {children}
     </span>
+  );
+}
+
+/** Inline list of short labels, separated by middots. */
+export function MetaList({ items, className, label }) {
+  return (
+    <ul className={cn("flex flex-wrap gap-y-1 text-sm text-subtle", className)} aria-label={label}>
+      {items.map((item, i) => (
+        <li key={item} className="flex items-center">
+          {i > 0 && (
+            <span className="mx-2 text-subtle/50" aria-hidden="true">
+              /
+            </span>
+          )}
+          {item}
+        </li>
+      ))}
+    </ul>
   );
 }
