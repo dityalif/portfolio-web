@@ -33,4 +33,6 @@ src/
 
 ## Deploy
 
-Any static host works. On Vercel or Netlify, import the repo and use the defaults (build `npm run build`, output `dist`).
+Live at https://radityalif.vercel.app. Vercel redeploys on every push to `main`.
+
+If the address changes, update the `og:` and `canonical` URLs in `index.html`. The image shown when the link is shared is `public/og.jpg` (1200 x 630).
