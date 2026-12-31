@@ -27,6 +27,7 @@ src/
   components/sections/       About, Experience, Projects, Education, Skills, Contact
   components/ui/             Section helpers, icons
   assets/projects/           3D object per project (SVG)
+  assets/                    logo, graduation cap
   retro.css                  retro 3D element kit (tiles, keys, gadget, slider)
 ```
 

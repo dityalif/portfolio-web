@@ -28,9 +28,9 @@ export default function ContactSection() {
       <section id="contact" className="relative scroll-mt-0 px-5 pb-20 pt-40 md:px-6 md:pt-48">
         <Reveal className="mx-auto max-w-4xl text-center">
           <h2 className="dot">Let's build something useful.</h2>
-          <p className="mx-auto mt-6 max-w-[36em] text-[17px] leading-relaxed text-[#d3e2da] md:text-lg md:leading-relaxed">
-            Open to conversations about business analysis, business intelligence, and solutions roles,
-            or just a good project idea. My inbox is always open.
+          <p className="mx-auto mt-6 max-w-[36em] text-[17px] leading-relaxed text-[#d3e2da] [text-wrap:balance] md:text-lg md:leading-relaxed">
+            {profile.graduation.status} {profile.graduation.asOf}, open to conversations about business analysis,
+            business intelligence, and solutions roles, or just a good project idea.
           </p>
           <div className="mt-10 flex flex-col items-stretch justify-center gap-5 sm:flex-row sm:gap-4">
             <a href={`mailto:${profile.email}`} className="btn btn-go">

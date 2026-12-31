@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import { profile } from "../../data/profile";
+import cap from "../../assets/cap.svg";
 import Icon from "../ui/Icon";
 import HeroGadget from "./HeroGadget";
 
@@ -27,14 +28,16 @@ export default function HeroSection() {
       <div className="rays" />
       <div className="relative mx-auto grid max-w-[1200px] items-center gap-14 min-[1100px]:grid-cols-[minmax(0,1fr)_470px] min-[1100px]:gap-16">
         <div>
-          <p className="inset-pill gap-3 !rounded-[22px] py-[11px] pl-4 pr-5 text-[15px] leading-snug text-[#d6e4dd]">
-            <span className="led" aria-hidden="true" />
-            {profile.current.role} at {profile.current.org}
+          <p className="inset-pill gap-2.5 !rounded-[22px] py-2.5 pl-3 pr-4 text-[15px] leading-snug md:text-xl text-[#d6e4dd]">
+            <img src={cap} alt="" width="46" height="39" />
+            <span>
+              <strong className="font-semibold text-[#8ff5cd]">{profile.graduation.status}</strong> {profile.graduation.asOf}
+            </span>
           </p>
           <h1 className="dot mb-3.5 mt-7">{profile.role}</h1>
           <p className="font-serif text-[clamp(32px,3.6vw,48px)] leading-[1.1] text-[#a9c7ba]">{profile.roleAccent}</p>
           <p className="mt-6 max-w-[33em] text-[17px] leading-relaxed text-[var(--text)] [text-wrap:pretty] md:text-lg md:leading-relaxed">
-            Hello, I'm {profile.shortName}, a {profile.tagline}
+            {profile.tagline}
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <a href={profile.cv} download className="btn btn-go flex-1 !px-4 sm:flex-none sm:!px-7">

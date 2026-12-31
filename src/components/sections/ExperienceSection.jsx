@@ -6,7 +6,7 @@ export default function ExperienceSection() {
     <Section id="experience">
       <SectionHeading
         title="Where I've been working."
-        description="Industry, research, teaching, and leadership: each role sharpened how I connect people, process, and technology."
+        description="Industry, research, and teaching: each role sharpened how I connect people, process, and technology."
       />
 
       <ol className="space-y-7">

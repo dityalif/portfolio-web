@@ -3,16 +3,18 @@ import { useReducedMotion } from "framer-motion";
 import { SectionHeading, Tag } from "../ui/Section";
 import Icon from "../ui/Icon";
 import { projects } from "../../data/profile";
+import drone from "../../assets/projects/drone.svg";
 import heart from "../../assets/projects/heart.svg";
 import gameConsole from "../../assets/projects/console.svg";
 import towers from "../../assets/projects/towers.svg";
 import monitor from "../../assets/projects/monitor.svg";
 
 const objects = {
-  health: { src: heart, glow: "#ff6b5a", alt: "3D heart with a pulse line" },
-  game: { src: gameConsole, glow: "#f5b83d", alt: "Handheld game console showing a masked thief" },
-  signal: { src: towers, glow: "#38a3f1", alt: "Radio towers sending signals across a map tile" },
-  code: { src: monitor, glow: "#34d399", alt: "Retro monitor showing a small website" },
+  drone: { src: drone, glow: "#a78bfa", alt: "Quadcopter drone in flight" },
+  heart: { src: heart, glow: "#ff6b5a", alt: "3D heart with a pulse line" },
+  console: { src: gameConsole, glow: "#f5b83d", alt: "Handheld game console showing a masked thief" },
+  towers: { src: towers, glow: "#38a3f1", alt: "Radio towers sending signals across a map tile" },
+  monitor: { src: monitor, glow: "#34d399", alt: "Retro monitor showing a small website" },
 };
 
 const lastIndex = projects.length - 1;
@@ -72,8 +74,8 @@ export default function ProjectsSection() {
     <section id="projects" className="scroll-mt-16 pt-20 md:pt-28">
       <div className="mx-auto flex max-w-[1248px] items-end justify-between gap-8 px-5 md:px-6">
         <SectionHeading
-          title="Selected work"
-          description="Projects where I owned the system design, coordinated the team, or built the tool myself."
+          title="Leadership and projects"
+          description="Work where I led the team, owned the system design, or built the tool myself."
           className="!mb-0"
         />
         <div className="hidden gap-3.5 pb-2 md:flex">
@@ -100,7 +102,7 @@ export default function ProjectsSection() {
         onPointerCancel={onPointerUp}
       >
         {projects.map((project, i) => {
-          const object = objects[project.glyph];
+          const object = objects[project.object];
           return (
             <article key={project.title} className="project tile" data-active={i === active}>
               <div className="well">

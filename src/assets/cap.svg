@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="340" viewBox="0 0 400 340" role="img" aria-label="Graduation cap with a gold tassel">
+<defs>
+<linearGradient id="ct" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eeab5"/><stop offset="1" stop-color="#12a873"/></linearGradient>
+<linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#149567"/><stop offset="1" stop-color="#07573d"/></linearGradient>
+<linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f0a11f"/></linearGradient></defs>
+<ellipse cx="200" cy="306" rx="130" ry="16" fill="#000" opacity=".38"/>
+<g transform="translate(0 14)" fill="#033326">
+<path d="M106 158 V222 C106 250 148 268 200 268 C252 268 294 250 294 222 V158 L200 200 Z"/></g>
+<g transform="translate(0 12)" fill="#033326">
+<path d="M106 158 V222 C106 250 148 268 200 268 C252 268 294 250 294 222 V158 L200 200 Z"/></g>
+<g transform="translate(0 10)" fill="#033326">
+<path d="M106 158 V222 C106 250 148 268 200 268 C252 268 294 250 294 222 V158 L200 200 Z"/></g>
+<g transform="translate(0 8)" fill="#033326">
+<path d="M106 158 V222 C106 250 148 268 200 268 C252 268 294 250 294 222 V158 L200 200 Z"/></g>
+<g transform="translate(0 6)" fill="#033326">
+<path d="M106 158 V222 C106 250 148 268 200 268 C252 268 294 250 294 222 V158 L200 200 Z"/></g>
+<g transform="translate(0 4)" fill="#033326">
+<path d="M106 158 V222 C106 250 148 268 200 268 C252 268 294 250 294 222 V158 L200 200 Z"/></g>
+<g transform="translate(0 2)" fill="#033326">
+<path d="M106 158 V222 C106 250 148 268 200 268 C252 268 294 250 294 222 V158 L200 200 Z"/></g>
+<g fill="url(#cb)">
+<path d="M106 158 V222 C106 250 148 268 200 268 C252 268 294 250 294 222 V158 L200 200 Z"/></g>
+<g transform="translate(0 16)" fill="#04573c">
+<path d="M200 60 L366 134 L200 208 L34 134 Z"/></g>
+<g transform="translate(0 14)" fill="#04573c">
+<path d="M200 60 L366 134 L200 208 L34 134 Z"/></g>
+<g transform="translate(0 12)" fill="#04573c">
+<path d="M200 60 L366 134 L200 208 L34 134 Z"/></g>
+<g transform="translate(0 10)" fill="#04573c">
+<path d="M200 60 L366 134 L200 208 L34 134 Z"/></g>
+<g transform="translate(0 8)" fill="#04573c">
+<path d="M200 60 L366 134 L200 208 L34 134 Z"/></g>
+<g transform="translate(0 6)" fill="#04573c">
+<path d="M200 60 L366 134 L200 208 L34 134 Z"/></g>
+<g transform="translate(0 4)" fill="#04573c">
+<path d="M200 60 L366 134 L200 208 L34 134 Z"/></g>
+<g transform="translate(0 2)" fill="#04573c">
+<path d="M200 60 L366 134 L200 208 L34 134 Z"/></g>
+<g fill="url(#ct)">
+<path d="M200 60 L366 134 L200 208 L34 134 Z"/></g>
+<path d="M48 134 L200 66 L352 134" fill="none" stroke="#d3ffee" stroke-width="3" opacity=".8"/>
+<path d="M112 128 L200 89 L226 100 L138 140 Z" fill="#fff" opacity=".18"/>
+<path d="M200 138 L322 160 V226" fill="none" stroke="#93590b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 5)"/>
+<path d="M200 134 L322 156 V226" fill="none" stroke="#f3b23a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="200" cy="138" rx="15" ry="9" fill="#93590b"/>
+<ellipse cx="200" cy="133" rx="15" ry="9" fill="url(#cg)"/>
+<path d="M309 234 H335 L343 288 H301 Z" fill="#c67d17"/>
+<path d="M309 230 H335 L342 280 H302 Z" fill="url(#cg)"/>
+<path d="M314 242 L311 276 M322 242 V276 M330 242 L333 276" stroke="#a5670f" stroke-width="3" stroke-linecap="round"/>
+<rect x="306" y="220" width="32" height="15" rx="7" fill="#ffe9ae"/></svg>

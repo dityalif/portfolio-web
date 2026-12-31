@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { navLinks } from "../../data/profile";
+import { navLinks, profile } from "../../data/profile";
+import logo from "../../assets/logo.svg";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -17,15 +18,16 @@ export default function Navbar() {
     <div className="fixed inset-x-0 top-4 z-50 flex justify-center px-5 md:top-6">
       <nav
         aria-label="Main"
-        className="tile relative flex w-full items-center justify-between rounded-3xl py-2 pl-5 pr-2 md:w-auto md:justify-start md:pl-[22px]"
+        className="tile relative flex w-full items-center justify-between rounded-3xl py-2 pl-4 pr-2 md:w-auto md:justify-start"
       >
         <a
           href="#home"
           onClick={close}
-          className="mr-3 py-2 font-serif text-[25px] italic leading-none text-[var(--mint)]"
-          aria-label="Back to top"
+          className="mr-3 flex items-center gap-2.5"
+          aria-label={`${profile.shortName}, back to top`}
         >
-          ra.
+          <img src={logo} alt="" width="34" height="42" />
+          <span className="dot text-[26px] leading-none max-[379px]:hidden">{profile.shortName}</span>
         </a>
 
         <ul
