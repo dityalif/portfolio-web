@@ -13,6 +13,8 @@ export const profile = {
   current: {
     role: "IT Business Analyst Intern",
     org: "Adaro Mining Technologies",
+    since: "2026",
+    summary: "Gathering requirements, mapping processes, and turning needs into clear specifications.",
   },
   email: "dityalif@gmail.com",
   linkedin: "https://www.linkedin.com/in/radityalif",
