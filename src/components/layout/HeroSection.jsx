@@ -1,112 +1,55 @@
-import { motion } from "framer-motion";
-import portrait from "../../assets/images/SelfPortrait.webp";
+import { useRef } from "react";
+import { useReducedMotion } from "framer-motion";
 import { profile } from "../../data/profile";
+import cap from "../../assets/cap.svg";
+import Icon from "../ui/Icon";
+import HeroGadget from "./HeroGadget";
 
 export default function HeroSection() {
+  const gadget = useRef(null);
+  const reducedMotion = useReducedMotion();
+
+  // The gadget turns to follow the mouse.
+  const tilt = (e) => {
+    if (!gadget.current || e.pointerType !== "mouse" || reducedMotion) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - box.left) / box.width;
+    const y = (e.clientY - box.top) / box.height;
+    gadget.current.style.setProperty("--ry", `${(x * 34 - 32).toFixed(1)}deg`);
+    gadget.current.style.setProperty("--rx", `${(12 - y * 14).toFixed(1)}deg`);
+  };
+  const rest = () => {
+    gadget.current?.style.removeProperty("--ry");
+    gadget.current?.style.removeProperty("--rx");
+  };
+
   return (
-    <section
-      id="home"
-      className="min-h-[100svh] w-full flex items-center justify-center px-6 pt-28 pb-16 md:py-24 overflow-hidden relative"
-    >
-      {/* Background pattern + glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(#e7e5e4_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.04] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[720px] rounded-full bg-emerald-500/[0.07] blur-3xl pointer-events-none" />
-
-      <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
-        {/* Photo */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="md:col-span-5 w-full max-w-[260px] sm:max-w-[300px] md:max-w-[340px] mx-auto relative order-1"
-        >
-          <div className="absolute -inset-4 border border-emerald-500/10 rounded-[2.5rem] pointer-events-none hidden sm:block" />
-          <div className="relative aspect-[3/4] w-full rounded-3xl overflow-hidden border border-emerald-800/30 bg-emerald-900/10 shadow-2xl group">
-            <img
-              src={portrait}
-              alt={`Portrait of ${profile.name}`}
-              width="900"
-              height="1200"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 rounded-3xl border border-white/5 pointer-events-none" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-70" />
-
-            {/* Current role badge */}
-            <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-emerald-500/20 bg-ink/70 backdrop-blur-md px-4 py-3">
-              <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-emerald-400/90">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                Currently
-              </div>
-              <p className="mt-1 text-sm text-stone-200 leading-snug">
-                {profile.current.role} <span className="text-stone-400">at</span> {profile.current.org}
-              </p>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Text */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="md:col-span-7 text-left flex flex-col items-start order-2"
-        >
-          <div className="mb-6 inline-flex items-center gap-3">
-            <span className="h-px w-8 bg-emerald-500/50" />
-            <span className="text-emerald-400 font-medium tracking-[0.15em] text-sm md:text-base uppercase">
-              Hello, I'm {profile.shortName}
+    <section id="home" className="hero field overflow-hidden px-5 pb-32 pt-32 md:px-6 md:pt-40" onPointerMove={tilt} onPointerLeave={rest}>
+      <div className="rays" />
+      <div className="relative mx-auto grid max-w-[1200px] items-center gap-14 min-[1100px]:grid-cols-[minmax(0,1fr)_470px] min-[1100px]:gap-16">
+        <div>
+          <p className="inset-pill gap-2.5 !rounded-[22px] py-2.5 pl-3 pr-4 text-[15px] leading-snug md:text-xl text-[#d6e4dd]">
+            <img src={cap} alt="" width="46" height="39" />
+            <span>
+              <strong className="font-semibold text-[#8ff5cd]">{profile.graduation.status}</strong> {profile.graduation.asOf}
             </span>
-          </div>
-
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight mb-6 text-stone-100 leading-[1.05]">
-            {profile.role}
-            <span className="block mt-2 text-4xl sm:text-5xl lg:text-6xl text-stone-400 font-serif italic font-normal">
-              {profile.roleAccent}
-            </span>
-          </h1>
-
-          <p className="text-stone-400 text-lg leading-relaxed max-w-xl mb-10">
+          </p>
+          <h1 className="dot mb-3.5 mt-7">{profile.role}</h1>
+          <p className="font-serif text-[clamp(32px,3.6vw,48px)] leading-[1.1] text-[#a9c7ba]">{profile.roleAccent}</p>
+          <p className="mt-6 max-w-[33em] text-[17px] leading-relaxed text-[var(--text)] [text-wrap:pretty] md:text-lg md:leading-relaxed">
             {profile.tagline}
           </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <motion.a
-              href={profile.cv}
-              download
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg bg-stone-200 text-ink font-semibold hover:bg-white transition-colors shadow-lg shadow-emerald-900/20"
-            >
+          <div className="mt-9 flex flex-wrap gap-4">
+            <a href={profile.cv} download className="btn btn-go flex-1 !px-4 sm:flex-none sm:!px-7">
               Download CV
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
-                <path d="M10 3a1 1 0 0 1 1 1v7.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L9 11.6V4a1 1 0 0 1 1-1ZM4 15a1 1 0 0 1 1 1h10a1 1 0 1 1 0 2H5a2 2 0 0 1-2-2 1 1 0 0 1 1-1Z" />
-              </svg>
-            </motion.a>
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center justify-center py-3 px-6 rounded-lg border border-emerald-800/50 text-stone-300 font-medium hover:bg-emerald-900/20 hover:text-stone-100 transition-colors"
-            >
+              <Icon name="download" />
+            </a>
+            <a href="#contact" className="btn btn-dark flex-1 !px-4 sm:flex-none sm:!px-7">
               Get in touch
-            </motion.a>
+            </a>
           </div>
-
-          <div className="mt-12 pt-8 border-t border-emerald-900/30 w-full">
-            <p className="text-emerald-300/60 text-xs font-mono tracking-[0.2em] uppercase mb-4">
-              Core Stack
-            </p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-stone-300/80">
-              {profile.coreStack.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </motion.div>
+        </div>
+        <HeroGadget ref={gadget} />
       </div>
     </section>
   );

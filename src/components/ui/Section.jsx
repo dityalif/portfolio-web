@@ -16,45 +16,23 @@ export function Reveal({ children, className, delay = 0, as = "div" }) {
   );
 }
 
-export function SectionHeading({ index, eyebrow, title, accent, description, className }) {
+export function SectionHeading({ title, description, className }) {
   return (
-    <Reveal className={cn("mb-12 md:mb-16 max-w-3xl", className)}>
-      <div className="flex items-center gap-3 mb-5 font-mono text-xs tracking-[0.2em] uppercase text-emerald-400/80">
-        <span>{index}</span>
-        <span className="h-px w-8 bg-emerald-500/40" />
-        <span>{eyebrow}</span>
-      </div>
-      <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-stone-100 leading-[1.1]">
-        {title}{" "}
-        {accent && <span className="font-serif italic font-normal text-stone-400">{accent}</span>}
-      </h2>
-      {description && (
-        <p className="mt-5 text-stone-400 text-lg leading-relaxed">{description}</p>
-      )}
+    <Reveal className={cn("mb-10 md:mb-14 max-w-4xl", className)}>
+      <h2 className="dot">{title}</h2>
+      {description && <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-[var(--text-dim)]">{description}</p>}
     </Reveal>
   );
 }
 
 export function Section({ id, className, children }) {
   return (
-    <section
-      id={id}
-      className={cn("relative w-full scroll-mt-24 py-24 md:py-32 border-t border-emerald-900/20", className)}
-    >
-      <div className="relative z-10 max-w-6xl mx-auto px-6">{children}</div>
+    <section id={id} className={cn("relative w-full scroll-mt-16 pt-20 md:pt-28", className)}>
+      <div className="mx-auto max-w-[1248px] px-5 md:px-6">{children}</div>
     </section>
   );
 }
 
-export function Tag({ children, className }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-900/30 border border-emerald-500/15 text-emerald-300/90 text-[11px] font-medium tracking-wide",
-        className
-      )}
-    >
-      {children}
-    </span>
-  );
+export function Tag({ children }) {
+  return <li className="inset-pill px-3.5 py-1.5 text-sm text-[#cfe0d8]">{children}</li>;
 }

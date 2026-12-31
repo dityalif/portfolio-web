@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="340" viewBox="0 0 400 340" role="img" aria-label="Glossy 3D heart with a pulse line across it">
+<defs>
+<linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a86"/><stop offset="1" stop-color="#e8432f"/></linearGradient></defs>
+<ellipse cx="200" cy="306" rx="130" ry="16" fill="#000" opacity=".38"/>
+<g transform="rotate(-7 200 170)">
+<g transform="translate(0 26)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g transform="translate(0 24)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g transform="translate(0 22)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g transform="translate(0 20)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g transform="translate(0 18)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g transform="translate(0 16)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g transform="translate(0 14)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g transform="translate(0 12)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g transform="translate(0 10)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g transform="translate(0 8)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g transform="translate(0 6)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g transform="translate(0 4)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g transform="translate(0 2)" fill="#8f1f16">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<g fill="url(#gh)">
+<path d="M200 268 C120 214 70 168 70 116 C70 74 102 46 138 46 C166 46 188 60 200 84 C212 60 234 46 262 46 C298 46 330 74 330 116 C330 168 280 214 200 268 Z"/></g>
+<path d="M200 258 C126 208 80 166 80 118 C80 80 108 56 139 56 C164 56 186 70 200 96 C214 70 236 56 261 56 C292 56 320 80 320 118" fill="none" stroke="#ffc9bd" stroke-width="3" opacity=".7"/>
+<ellipse cx="124" cy="92" rx="30" ry="17" transform="rotate(-34 124 92)" fill="#fff" opacity=".5"/>
+<path d="M84 154 H146 L164 118 L190 200 L212 134 L226 154 H316" fill="none" stroke="#7d1a12" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 5)"/>
+<path d="M84 154 H146 L164 118 L190 200 L212 134 L226 154 H316" fill="none" stroke="#fff4ef" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

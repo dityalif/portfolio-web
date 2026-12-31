@@ -15,7 +15,6 @@ export default {
       fontFamily: {
         sans: ["Inter", ...defaultTheme.fontFamily.sans],
         serif: ["'Instrument Serif'", ...defaultTheme.fontFamily.serif],
-        mono: ["'JetBrains Mono'", ...defaultTheme.fontFamily.mono],
       },
       colors: {
         ink: {

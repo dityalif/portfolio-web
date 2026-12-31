@@ -17,15 +17,17 @@ function App() {
       >
         Skip to content
       </a>
-      <div className="bg-ink min-h-screen text-stone-200">
+      <div className="min-h-screen bg-[#010f0b] text-stone-200">
         <Navbar />
         <main>
           <HeroSection />
-          <AboutSection />
-          <ExperienceSection />
-          <ProjectsSection />
-          <EducationSection />
-          <SkillsSection />
+          <div className="sheet pt-6 pb-28 md:pb-36">
+            <AboutSection />
+            <ExperienceSection />
+            <ProjectsSection />
+            <EducationSection />
+            <SkillsSection />
+          </div>
           <ContactSection />
         </main>
       </div>
